@@ -1,827 +1,423 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="dark">
+<html lang="uk" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Графік відвідування · Молодь церкви Світло Євангелії</title>
-<meta name="description" content="Графік відвідування молоді церкви Світло Євангелії 2025–2026. Знайди себе у списку та переглянь особисту статистику.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Графік відвідування – молодь церкви Світло Євангелії</title>
+<meta name="description" content="Графік відвідування молоді церкви Світло Євангелії. Знайди себе у списку та переглянь особисту статистику.">
+<meta name="theme-color" content="#F4F6FA">
 
 <!-- Open Graph (Telegram, Viber, WhatsApp, Facebook) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Графік відвідування · Світло Євангелії">
-<meta property="og:description" content="Молодь церкви Світло Євангелії · 35 учасників · 2025–2026">
-<meta property="og:image" content="https://antoneva98.github.io/attendance-dashboard/og-image.png">
+<meta property="og:title" content="Графік відвідування">
+<meta property="og:description" content="Молодь церкви Світло Євангелії. Знайди себе у списку">
+<meta property="og:image" content="https://antoneva-lab.github.io/attendance-dashboard/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:locale" content="uk_UA">
-
-<!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Графік відвідування · Світло Євангелії">
-<meta name="twitter:description" content="Молодь церкви Світло Євангелії · 35 учасників · 2025–2026">
-<meta name="twitter:image" content="https://antoneva98.github.io/attendance-dashboard/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<meta name="twitter:title" content="Графік відвідування">
+<meta name="twitter:description" content="Молодь церкви Світло Євангелії. Знайди себе у списку">
+<meta name="twitter:image" content="https://antoneva-lab.github.io/attendance-dashboard/og-image.png">
+
+<link rel="preload" href="fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+try{const t=localStorage.getItem('attendance_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script>
 <style>
+@font-face{font-family:'Fixel Display';src:url('fonts/FixelDisplay-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Fixel Text';src:url('fonts/FixelText-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Fixel Text';src:url('fonts/FixelText-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#0d0d0f;
-  --surface:#16161a;
-  --surface-2:#1e1e24;
-  --surface-3:#26262e;
-  --border:#2a2a34;
-  --border-2:#363640;
-  --text:#eeeef2;
-  --text-2:#c8c8e0;
-  --text-3:#9898b4;
-  --accent:#7c6af7;
-  --accent-2:#9d8fff;
-  --accent-dim:rgba(124,106,247,0.12);
-  --accent-glow:rgba(124,106,247,0.25);
-  --green:#34d399;
-  --green-dim:rgba(52,211,153,0.1);
-  --red:#f87171;
-  --red-dim:rgba(248,113,113,0.1);
-  --amber:#fbbf24;
-  --amber-dim:rgba(251,191,36,0.1);
-  --r:14px;
-  --r-sm:10px;
-  --r-xs:7px;
-  --shadow:0 2px 8px rgba(0,0,0,0.4);
-  --shadow-lg:0 8px 32px rgba(0,0,0,0.5);
-  --t:.2s cubic-bezier(.4,0,.2,1);
+  --paper:#F4F6FA;   /* полярний білий */
+  --sheet:#FFFFFF;
+  --ink:#101B45;
+  --soft:#566084;
+  --line:#D5DBE8;
+  --off:#DCE2EE;     /* не було на зустрічі */
+  --blue:#2340C7;    /* був на зустрічі */
+  --band:#E3E8F6;
+  --me:#DB1F35;      /* ти */
+  --on-blue:#FFFFFF;
+}
+[data-theme="dark"]{
+  --paper:#0E1738;
+  --sheet:#172250;
+  --ink:#F1F4FC;
+  --soft:#A9B4DA;
+  --line:#2B3870;
+  --off:#26326A;
+  --blue:#91A7FF;
+  --band:#1B2759;
+  --me:#FF5C6C;
+  --on-blue:#0E1738;
 }
 
-[data-theme="light"]{
-  --bg:#eeeefc;
-  --surface:#f8f8ff;
-  --surface-2:#e8e8f8;
-  --surface-3:#dcdcf4;
-  --border:#d0d0ec;
-  --border-2:#c0c0e0;
-  --text:#111118;
-  --text-2:#555568;
-  --text-3:#888899;
-  --accent:#5b4fe8;
-  --accent-2:#7c6af7;
-  --accent-dim:rgba(91,79,232,0.08);
-  --accent-glow:rgba(91,79,232,0.2);
-  --green:#059669;
-  --green-dim:rgba(5,150,105,0.08);
-  --red:#dc2626;
-  --red-dim:rgba(220,38,38,0.08);
-  --shadow:0 2px 8px rgba(0,0,0,0.08);
-  --shadow-lg:0 8px 32px rgba(0,0,0,0.12);
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+[data-theme="dark"]{color-scheme:dark}
+body{font:400 17px/1.5 'Fixel Text',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body.locked{overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--me);outline-offset:3px;border-radius:4px}
+h1,h2,.verse,.person-name,.score{font-family:'Fixel Display',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* Верх сторінки */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;font-size:15px}
+.text-btn{min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.text-btn:hover{color:var(--ink)}
+h1{font-size:clamp(40px,12.9vw,104px);line-height:.96;margin:20px 0 24px -.04em}
+.years{display:flex;gap:22px}
+.year{font-size:22px;font-weight:600;color:var(--soft);min-height:44px;border-bottom:3px solid transparent}
+.year[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.summary{font-size:19px;line-height:1.45;max-width:36em;margin:18px 0 24px}
+.summary b{font-weight:600}
+
+/* Знайти себе */
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;min-height:52px}
+.primary{background:var(--blue);color:var(--on-blue);font-weight:600;min-height:52px;padding:0 24px;border-radius:10px}
+.primary:hover{background:var(--ink);color:var(--paper)}
+.me-line{flex:1 1 100%;font-size:19px}
+.me-line b{color:var(--me);font-weight:600}
+
+/* Графік: один квадратик – одна людина */
+.chart{margin-top:36px}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:300px;border-bottom:2px solid var(--ink)}
+.col{display:flex;flex-direction:column-reverse;gap:1.5px;height:100%;padding:0 1.5px 3px;min-width:0;border-radius:4px 4px 0 0}
+.few .col{padding-left:3px;padding-right:3px}
+.col[aria-pressed="true"]{background:var(--band)}
+.col i{display:block;flex:0 0 var(--u);background:var(--blue);border-radius:1.5px}
+.col i.mine{background:var(--me)}
+.col i.missed{background:none;box-shadow:inset 0 0 0 1.5px var(--me)}
+.col span{font-size:13px;line-height:1;font-weight:600;text-align:center;padding-bottom:4px;color:var(--soft)}
+.col[aria-pressed="true"] span{color:var(--ink)}
+.many .col span{display:none}
+.months{display:grid;font-size:13px;color:var(--soft);padding-top:6px;line-height:1.3}
+.months span{white-space:nowrap;padding-left:2px;min-width:0}
+.many .m-tight{visibility:hidden}
+.months .m-last{justify-self:end;padding:0}
+.readout{margin-top:14px;font-size:19px;min-height:1.5em}
+.readout b{font-weight:600}
+.hint{color:var(--soft);font-size:15px;margin-top:4px}
+
+/* Вірші */
+figure{margin:72px 0}
+.verse{font-size:clamp(25px,6.6vw,46px);line-height:1.14;letter-spacing:-.015em;max-width:21em;text-wrap:pretty}
+figcaption{margin-top:14px;color:var(--soft)}
+
+/* Учасники */
+h2{font-size:clamp(30px,8vw,52px);line-height:1.02}
+.people-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px;margin-bottom:18px}
+.sort{display:flex;gap:20px}
+.sort button{min-height:44px;color:var(--soft);border-bottom:2px solid transparent}
+.sort button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--soft);margin-bottom:10px}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:14px;height:14px;border-radius:2px;background:var(--blue)}
+.key .k-off{background:var(--off)}
+.key .k-pause{background:none;border-bottom:2px solid var(--off);border-radius:0}
+.axis{position:sticky;top:0;z-index:2;background:var(--paper);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:7px 14px;width:100%;padding:11px 0 13px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .n{font-weight:600}
+.row .c{color:var(--soft);font-size:15px}
+.row .p{font-weight:600;min-width:3.2ch;text-align:right}
+.strip{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:16px}
+.strip i{margin:0 1px;border-radius:2px;background:var(--off)}
+.strip .y{background:var(--blue)}
+.strip .z{background:none;border-bottom:2px solid var(--off);border-radius:0}
+.row.is-me .n,.row.is-me .p{color:var(--me)}
+.row.is-me .y{background:var(--me)}
+@media(hover:hover){.row:hover .n{text-decoration:underline;text-underline-offset:4px}}
+
+footer{margin-top:72px;padding:22px 0 44px;border-top:2px solid var(--ink);color:var(--soft);font-size:15px}
+footer a{color:var(--ink);text-underline-offset:4px;display:inline-block;padding:10px 0}
+
+/* Вікна */
+dialog{color:var(--ink);background:var(--sheet);border:0;width:100%;max-width:100%;max-height:90dvh;margin:auto 0 0;padding:20px 16px calc(28px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(8,14,40,.62)}
+dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(32px);opacity:0}}
+.d-head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.d-head .text-btn{flex:none;margin-top:-6px}
+.person-name{font-size:clamp(32px,9.5vw,46px);line-height:1}
+.score{color:var(--blue);font-size:22px;letter-spacing:-.01em;margin-top:10px}
+.is-self .score{color:var(--me)}
+.facts{margin:20px 0 26px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--soft)}
+.facts dd{font-weight:600;text-align:right}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px 14px}
+.cal h3{font-size:15px;font-weight:400;color:var(--soft);margin-bottom:5px}
+.cal ul{display:flex;gap:4px;list-style:none}
+.cal li{width:32px;height:32px;border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--soft);background:var(--off)}
+.cal .y{background:var(--blue);color:var(--on-blue)}
+.is-self .cal .y{background:var(--me);color:var(--on-blue)}
+.cal .z{background:none;border-bottom:2px solid var(--off);border-radius:0}
+.word{margin-top:28px;font-size:18px;line-height:1.45}
+.word cite{display:block;font-style:normal;font-size:15px;color:var(--soft);margin-top:6px}
+.d-foot{margin-top:24px}
+.search{width:100%;min-height:52px;padding:0 14px;font-size:17px;background:var(--paper);border:1.5px solid var(--soft);border-radius:10px;margin:18px 0 8px}
+.names button{display:flex;justify-content:space-between;width:100%;min-height:50px;align-items:center;border-bottom:1px solid var(--line)}
+.names button:hover{color:var(--blue)}
+.names .p{color:var(--soft)}
+.names p{padding:18px 0;color:var(--soft)}
+#find{height:90dvh}
+
+@media(min-width:760px){
+  .wrap{padding:0 32px}
+  h1{font-size:clamp(68px,9.1vw,102px);margin-top:36px}
+  .cols{height:400px}
+  .many .col span{display:block}
+  .many .m-tight{visibility:visible}
+  .me-line{flex:0 1 auto}
+  figure{margin:112px 0}
+  .row,.axis{display:grid;grid-template-columns:170px 1fr 72px 56px;gap:20px;align-items:center}
+  .axis .months{grid-column:2}
+  .row{padding:7px 0}
+  .strip{grid-column:2;grid-row:1;height:22px}
+  .row .c{text-align:right}
+  dialog{margin:auto;max-width:580px;border-radius:18px;padding:32px}
+  #find{height:min(680px,90dvh)}
 }
-
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh;transition:background var(--t),color var(--t);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:'Onest',sans-serif;letter-spacing:-.025em;line-height:1.2}
-
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:3px}
-
-.container{max-width:1300px;margin:0 auto;padding:0 24px}
-
-/* ── HEADER ── */
-.header{
-  position:sticky;top:0;z-index:200;
-  background:color-mix(in srgb,var(--bg) 75%,transparent);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-}
-.header-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
-.logo-mark{
-  width:30px;height:30px;border-radius:8px;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 12px var(--accent-glow);
-}
-.logo-mark svg{color:#fff}
-.logo-name{font-family:'Onest',sans-serif;font-weight:600;font-size:16px}
-.logo-name span{color:var(--text-2);font-weight:400}
-
-.header-right{display:flex;align-items:center;gap:8px}
-
-.year-toggle{display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);padding:3px;gap:2px}
-.year-btn{font-family:'Onest',sans-serif;font-size:13px;font-weight:600;padding:5px 16px;border:none;border-radius:7px;cursor:pointer;background:transparent;color:var(--text-2);transition:all var(--t)}
-.year-btn:hover{color:var(--text)}
-.year-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px var(--accent-glow)}
-
-.theme-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);cursor:pointer;color:var(--text-2);transition:all var(--t)}
-.theme-btn:hover{color:var(--text);border-color:var(--border-2)}
-[data-theme="dark"] .icon-sun{display:none}
-[data-theme="light"] .icon-moon{display:none}
-
-/* ── QUOTE BANNER ── */
-.quote-banner{
-  border-bottom:1px solid var(--border);
-  background:var(--accent-dim);
-  padding:14px 0;
-  overflow:hidden;
-}
-.quote-ticker{display:flex;align-items:center;gap:0;animation:ticker 40s linear infinite;white-space:nowrap}
-.quote-ticker:hover{animation-play-state:paused}
-@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.quote-item{display:inline-flex;align-items:center;gap:12px;padding:0 48px;color:var(--text-2);font-size:13px;font-style:italic}
-.quote-item strong{color:var(--accent-2);font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-family:'Onest',sans-serif}
-.quote-sep{color:var(--border-2);font-size:20px;line-height:1}
-
-/* ── HERO ── */
-.hero{padding:72px 0 56px;opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
-.hero.vis{opacity:1;transform:none}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);margin-bottom:20px}
-.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
-.hero-title{font-size:clamp(40px,6vw,68px);font-weight:700;color:var(--text);margin-bottom:16px}
-.hero-title em{color:var(--accent-2);font-style:normal}
-.hero-sub{font-size:17px;color:var(--text-2);max-width:540px;line-height:1.75;margin-bottom:32px}
-.hero-quote{
-  display:inline-block;
-  border-left:3px solid var(--accent);
-  padding:12px 0 12px 20px;
-  font-style:italic;color:var(--text-2);
-  font-size:15px;max-width:600px;line-height:1.7;
-  margin-bottom:0;
-}
-.hero-quote cite{display:block;margin-top:6px;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent-2);text-transform:uppercase}
-
-/* ── FIND ME BUTTON ── */
-.find-me-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  margin-top:28px;
-  padding:13px 24px;
-  background:var(--accent-dim);
-  border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));
-  border-radius:100px;
-  color:var(--accent-2);
-  font-size:15px;font-weight:600;font-family:'Onest',sans-serif;
-  cursor:pointer;
-  transition:all var(--t);
-}
-.find-me-btn:hover{
-  background:color-mix(in srgb,var(--accent) 20%,transparent);
-  border-color:var(--accent);
-  box-shadow:0 0 0 4px var(--accent-dim);
-  transform:translateY(-1px);
-}
-.find-me-btn.selected{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:#fff;
-}
-.find-me-btn.selected:hover{
-  box-shadow:0 4px 16px var(--accent-glow);
-}
-.find-me-wrap{
-  display:inline-flex;align-items:center;gap:10px;margin-top:28px;
-}
-.find-me-clear{
-  width:30px;height:30px;border-radius:50%;
-  background:var(--surface-2);border:1px solid var(--border-2);
-  color:var(--text-2);font-size:18px;line-height:1;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  transition:all var(--t);flex-shrink:0;
-}
-.find-me-clear:hover{background:var(--red-dim);border-color:var(--red);color:var(--red);}
-/* override margin-top since wrapper handles it */
-.find-me-wrap .find-me-btn{margin-top:0;}
-
-/* ── KPI ── */
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:56px}
-.kpi-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
-  padding:24px 24px 20px;
-  opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,border-color var(--t),box-shadow var(--t);
-}
-.kpi-card.vis{opacity:1;transform:none}
-.kpi-card:hover{border-color:var(--border-2);box-shadow:var(--shadow)}
-.kpi-icon{width:36px;height:36px;border-radius:var(--r-xs);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.kpi-icon.c-accent{background:var(--accent-dim);color:var(--accent-2)}
-.kpi-icon.c-green{background:var(--green-dim);color:var(--green)}
-.kpi-icon.c-amber{background:var(--amber-dim);color:var(--amber)}
-.kpi-label{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--text-2);margin-bottom:8px}
-.kpi-val{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:700;line-height:1;color:var(--text);margin-bottom:4px}
-.kpi-sub{font-size:13px;color:var(--text-2)}
-
-/* ── SECTIONS ── */
-.section{margin-bottom:64px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.section.vis{opacity:1;transform:none}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px;flex-wrap:wrap}
-.section-title{font-size:22px;font-weight:600}
-.section-meta{font-size:13px;color:var(--text-2)}
-
-/* ── CHART ── */
-.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px}
-.chart-wrap{position:relative;height:260px}
-
-/* ── QUOTE DIVIDER ── */
-.quote-divider{
-  margin:8px 0 56px;
-  padding:24px 32px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--r);
-  border-left:4px solid var(--accent);
-  font-style:italic;color:var(--text-2);font-size:15px;line-height:1.75;
-}
-.quote-divider cite{display:block;margin-top:8px;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent-2);text-transform:uppercase}
-
-/* ── HEATMAP ── */
-.heatmap-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;overflow-x:auto}
-.heatmap-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
-.heatmap-legend span{display:flex;align-items:center;gap:6px}
-.hm-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
-
-/* The table */
-.hm-table{border-collapse:separate;border-spacing:0;font-size:11px;min-width:100%}
-
-/* Date header cells */
-.hm-date-th{
-  padding:2px;
-  vertical-align:bottom;
-  text-align:center;
-  min-width:26px;width:26px;max-width:26px;
-}
-.hm-date-inner{
-  display:flex;align-items:flex-end;justify-content:center;
-  writing-mode:vertical-lr;
-  transform:rotate(180deg);
-  height:72px;
-  font-size:10px;font-weight:600;color:var(--text);
-  white-space:nowrap;
-  padding-bottom:4px;
-}
-/* bottom date row removed */
-
-/* Name col */
-.hm-name-th{
-  text-align:left;padding:4px 16px 4px 0;
-  position:sticky;left:0;z-index:3;
-  background:var(--surface);
-  font-weight:500;color:var(--text-3);font-size:11px;
-  min-width:120px;
-}
-.hm-name-td{
-  text-align:left;padding:2px 16px 2px 0;
-  position:sticky;left:0;z-index:2;
-  background:var(--surface);
-  white-space:nowrap;font-size:13px;font-weight:500;color:var(--text-2);
-  cursor:pointer;
-  transition:color var(--t);
-}
-.hm-name-td:hover{color:var(--accent-2)}
-.hm-name-td .name-link{text-decoration:none;color:inherit;transition:color var(--t)}
-.hm-name-td .name-link:hover{color:var(--accent-2)}
-/* Row highlight: entire row lights up on hover */
-.hm-table tbody tr{transition:background var(--t)}
-.hm-table tbody tr:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
-.hm-table tbody tr:hover .hm-name-td{
-  background:color-mix(in srgb,var(--accent) 10%,var(--surface));
-  color:var(--accent-2);
-}
-.hm-table tbody tr:hover .hm-dot-cell.c-present{opacity:1;transform:scale(1.1)}
-.hm-table tbody tr:hover .hm-dot-cell.c-absent{opacity:.9}
-
-/* Data cells */
-.hm-cell-td{padding:2px;text-align:center;vertical-align:middle}
-.hm-dot-cell{
-  width:20px;height:20px;border-radius:50%;margin:0 auto;
-  transition:transform .12s,opacity .12s;cursor:default;
-  position:relative;
-}
-.hm-dot-cell:hover{transform:scale(1.35);z-index:5}
-.hm-dot-cell.c-present{background:var(--green);opacity:.8}
-.hm-dot-cell.c-absent{background:var(--red);opacity:.6}
-.hm-dot-cell.c-pause{background:var(--surface-3);border:1px solid var(--border-2)}
-
-/* ── PEOPLE GRID ── */
-.sort-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.sort-lbl{font-size:12px;color:var(--text-2)}
-.sort-chip{
-  font-size:12px;font-weight:500;padding:5px 14px;
-  background:var(--surface-2);border:1px solid var(--border);
-  border-radius:100px;color:var(--text-2);cursor:pointer;transition:all var(--t);
-}
-.sort-chip:hover{color:var(--text);border-color:var(--border-2)}
-.sort-chip.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent-2)}
-
-.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-
-.pcard{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
-  padding:20px;cursor:pointer;
-  opacity:0;transform:translateY(6px);
-  transition:opacity .4s ease,transform .4s ease,border-color var(--t),box-shadow var(--t);
-}
-.pcard.vis{opacity:1;transform:none}
-.pcard:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);transform:translateY(-2px)}
-
-.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
-.pcard-name{font-family:'Onest',sans-serif;font-size:15px;font-weight:600;color:var(--text)}
-.pcard-rate{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;line-height:1;margin-bottom:4px}
-.pcard-rate.g-high{color:var(--green)}
-.pcard-rate.g-mid{color:var(--amber)}
-.pcard-rate.g-low{color:var(--text-2)}
-.pcard-rate.g-pause{color:var(--text-3)}
-.pcard-sub{font-size:12px;color:var(--text-2);margin-bottom:14px}
-.mini-dots{display:flex;gap:3px;flex-wrap:wrap}
-.md{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.md.p{background:var(--green);opacity:.8}
-.md.a{background:var(--red);opacity:.5}
-.md.i{background:var(--surface-3);border:1px solid var(--border)}
-
-.pcard-hint{font-size:11px;color:var(--text-2);margin-top:10px;font-style:italic}
-
-/* ── MODAL ── */
-.modal-overlay{
-  position:fixed;inset:0;z-index:500;
-  background:rgba(0,0,0,.7);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:flex;align-items:center;justify-content:center;
-  padding:24px;
-  opacity:0;pointer-events:none;transition:opacity .25s;
-}
-.modal-overlay.open{opacity:1;pointer-events:all}
-.modal{
-  background:var(--surface);border:1px solid var(--border-2);
-  border-radius:var(--r);width:100%;max-width:620px;max-height:85vh;
-  overflow-y:auto;
-  box-shadow:var(--shadow-lg);
-  transform:translateY(20px) scale(.98);
-  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
-}
-.modal-overlay.open .modal{transform:none}
-.modal-header{
-  display:flex;align-items:flex-start;justify-content:space-between;
-  padding:28px 28px 0;margin-bottom:24px;
-}
-.modal-close{
-  width:32px;height:32px;border-radius:var(--r-xs);
-  background:var(--surface-2);border:1px solid var(--border);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  color:var(--text-2);transition:all var(--t);flex-shrink:0;
-}
-.modal-close:hover{color:var(--text);border-color:var(--border-2)}
-.modal-name{font-family:'Onest',sans-serif;font-size:26px;font-weight:700}
-.modal-body{padding:0 28px 28px}
-
-.modal-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
-.modal-stat{
-  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);
-  padding:16px;text-align:center;
-}
-.modal-stat-val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;line-height:1;margin-bottom:4px}
-.modal-stat-val.c-green{color:var(--green)}
-.modal-stat-val.c-amber{color:var(--amber)}
-.modal-stat-lbl{font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
-
-.modal-section-title{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-2);margin-bottom:12px}
-.modal-chart-wrap{position:relative;height:160px;margin-bottom:24px}
-
-.modal-timeline{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:24px}
-.tl-item{
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:9px;color:var(--text-2);
-}
-.tl-dot{width:14px;height:14px;border-radius:50%}
-.tl-dot.p{background:var(--green);opacity:.8}
-.tl-dot.a{background:var(--red);opacity:.6}
-.tl-dot.i{background:var(--surface-3);border:1px solid var(--border)}
-
-.modal-encourage{
-  background:var(--accent-dim);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));
-  border-radius:var(--r-sm);padding:16px 20px;
-  font-style:italic;color:var(--text-2);font-size:14px;line-height:1.7;
-  border-left:3px solid var(--accent);
-}
-.modal-encourage cite{display:block;margin-top:6px;font-style:normal;font-size:11px;font-weight:600;color:var(--accent-2);letter-spacing:.04em;text-transform:uppercase}
-
-/* ── FOOTER ── */
-.footer{border-top:1px solid var(--border);padding:32px 0;margin-top:80px;text-align:center;font-size:13px;color:var(--text-2)}
-
-/* ── RESPONSIVE ── */
-
-/* Large tablet */
-@media(max-width:1024px){
-  .people-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-}
-
-/* Tablet */
-@media(max-width:768px){
-  .container{padding:0 16px}
-  .hero{padding:48px 0 36px}
-  .hero-title{font-size:clamp(30px,7vw,52px)}
-  .hero-sub{font-size:15px;margin-bottom:20px}
-  .hero-quote{font-size:14px;padding:10px 0 10px 16px;max-width:100%}
-  .find-me-btn{font-size:14px;padding:12px 20px;margin-top:20px}
-
-  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:40px}
-  .kpi-val{font-size:34px}
-  .kpi-card{padding:18px}
-  .kpi-icon{width:30px;height:30px;margin-bottom:12px}
-
-  .section{margin-bottom:48px}
-  .section-title{font-size:18px}
-  .section-head{margin-bottom:16px;gap:8px}
-
-  .chart-card{padding:16px}
-  .chart-wrap{height:200px}
-
-  .quote-divider{padding:18px 20px;font-size:14px;margin-bottom:40px}
-  .quote-divider::before{font-size:80px;right:12px}
-
-  .hm-dot-cell{width:16px;height:16px}
-  .hm-date-inner,.hm-date-inner-bot{height:56px;font-size:9px}
-  .hm-name-td{font-size:12px;padding-right:10px;min-width:88px}
-  .hm-name-th{min-width:88px}
-  .heatmap-card{padding:16px}
-
-  .people-grid{grid-template-columns:repeat(2,1fr);gap:8px}
-  .pcard{padding:16px}
-  .pcard-rate{font-size:28px}
-  .pcard-name{font-size:14px}
-
-  .sort-row{gap:6px}
-
-  .modal{max-height:90vh}
-  .modal-header{padding:20px 20px 0}
-  .modal-body{padding:0 20px 20px}
-  .modal-name{font-size:20px}
-  .modal-stat-row{gap:8px}
-  .modal-stat-val{font-size:18px}
-  .modal-chart-wrap{height:130px}
-
-  .logo-name span{display:none}
-  .header-inner{height:54px}
-  .year-btn{padding:4px 12px;font-size:12px}
-  .quote-banner{padding:10px 0}
-  .quote-item{font-size:12px;padding:0 28px}
-}
-
-/* Phone */
-@media(max-width:480px){
-  .container{padding:0 12px}
-  .hero{padding:36px 0 28px}
-  .hero-title{font-size:clamp(26px,8vw,38px)}
-  .hero-sub{font-size:14px}
-  .hero-quote{font-size:13px;padding:8px 0 8px 14px}
-  .find-me-wrap{width:100%}
-  .find-me-wrap .find-me-btn{flex:1;justify-content:center;font-size:14px;padding:13px 20px}
-
-  .kpi-grid{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:32px}
-  .kpi-card{padding:14px}
-  .kpi-val{font-size:28px}
-  .kpi-label{font-size:10px}
-  .kpi-sub{font-size:11px}
-  .kpi-icon{width:26px;height:26px;margin-bottom:10px}
-
-  .section{margin-bottom:36px}
-  .section-title{font-size:17px}
-
-  .people-grid{grid-template-columns:1fr 1fr;gap:8px}
-  .pcard{padding:14px}
-  .pcard-name{font-size:13px}
-  .pcard-rate{font-size:24px}
-  .pcard-sub{font-size:11px}
-  .mini-dots{gap:2px}
-  .md{width:6px;height:6px}
-
-  .hm-dot-cell{width:13px;height:13px}
-  .hm-date-inner,.hm-date-inner-bot{height:46px;font-size:8px}
-  .hm-cell-td{padding:1px}
-  .hm-name-td{font-size:11px;min-width:70px;padding-right:6px}
-  .hm-name-th{min-width:70px}
-
-  .quote-divider{padding:14px 16px;font-size:13px;margin-bottom:32px}
-  .quote-divider::before{display:none}
-
-  .modal-stat-row{grid-template-columns:repeat(3,1fr);gap:6px}
-  .modal-stat{padding:10px 8px}
-  .modal-stat-val{font-size:18px}
-  .modal-stat-lbl{font-size:9px}
-  .modal-chart-wrap{height:110px}
-  .modal-name{font-size:18px}
-
-  .find-name-item{padding:10px 12px;font-size:13px}
-  #find-modal-box{margin:0;border-radius:var(--r) var(--r) 0 0;max-height:85vh}
-  #find-modal{align-items:flex-end;padding:0}
-
-  .quote-banner{display:none}
-  .logo-name{display:none}
-  .year-btn{padding:4px 10px;font-size:11px}
-  .theme-btn{width:32px;height:32px}
-}
-
-/* Very small */
-@media(max-width:360px){
-  .people-grid{grid-template-columns:1fr}
-  .kpi-grid{grid-template-columns:1fr 1fr}
-  .hero-title{font-size:24px}
-  .find-me-btn{font-size:13px}
-}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-  <div class="container header-inner">
-    <a class="logo" href="#">
-      <div class="logo-mark">
-        <!-- Flame / Light of Gospel mark -->
-        <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- outer flame -->
-          <path d="M9 19C5.134 19 2 15.866 2 12C2 8.5 4 6.5 5.5 5C5.5 7 6.5 8 7.5 8.5C7.5 6 8.5 3 9 1C9.5 3 11 5.5 11 7.5C12 6.5 12.5 5 12.5 3.5C14.5 5.5 16 8.5 16 12C16 15.866 12.866 19 9 19Z" fill="white" opacity="0.95"/>
-          <!-- inner core -->
-          <path d="M9 16C7.343 16 6 14.657 6 13C6 11.5 7 10.5 7.5 10C7.5 11 8 11.5 8.5 11.5C8.5 10.5 9 9.5 9 8.5C9 9.5 9.5 10.5 10 11C10.5 10.5 10.5 9.5 10.5 9C11.5 10 12 11.5 12 13C12 14.657 10.657 16 9 16Z" fill="white" opacity="0.4"/>
-        </svg>
-      </div>
-      <div class="logo-name">Світло Євангелії <span>/ молодь</span></div>
-    </a>
-    <div class="header-right">
-      <div class="year-toggle">
-        <button class="year-btn" data-year="2025" onclick="switchYear('2025')">2025</button>
-        <button class="year-btn" data-year="2026" onclick="switchYear('2026')">2026</button>
-      </div>
-      <button class="theme-btn" onclick="toggleTheme()">
-        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-    </div>
-  </div>
+<header class="wrap top">
+  <span>Молодь церкви Світло Євангелії</span>
+  <button class="text-btn" id="theme"></button>
 </header>
 
-<!-- QUOTE TICKER -->
-<div class="quote-banner">
-  <div class="quote-ticker" id="ticker">
-    <span class="quote-item"><em>«Не дамо припинитися нашим зустрічам, навпаки, підтримуймо одне одного дедалі дужче»</em><strong>Євр. 10:25</strong></span>
-    <span class="quote-sep">·</span>
-    <span class="quote-item"><em>«Погляньте, як чудово і приємно, коли брати живуть у злагоді і мирі!»</em><strong>Пс. 133:1</strong></span>
-    <span class="quote-sep">·</span>
-    <span class="quote-item"><em>«Господніх заповітів хто додержує — благий, до Господа всім серцем прагне — той щасливий»</em><strong>Пс. 119:2</strong></span>
-    <span class="quote-sep">·</span>
-    <span class="quote-item"><em>«Не дамо припинитися нашим зустрічам, навпаки, підтримуємо одне одного дедалі дужче»</em><strong>Євр. 10:25</strong></span>
-    <span class="quote-sep">·</span>
-    <span class="quote-item"><em>«Погляньте, як чудово і приємно, коли брати живуть у злагоді і мирі!»</em><strong>Пс. 133:1</strong></span>
-    <span class="quote-sep">·</span>
-    <span class="quote-item"><em>«Господніх заповітів хто додержує — благий, до Господа всім серцем прагне — той щасливий»</em><strong>Пс. 119:2</strong></span>
-  </div>
-</div>
+<main class="wrap">
+  <h1>Графік відвідування</h1>
+  <div class="years" id="years" role="group" aria-label="Рік"></div>
+  <p class="summary" id="summary"></p>
+  <div class="me" id="me"></div>
 
-<!-- MAIN -->
-<main>
-<div class="container">
-
-  <!-- HERO -->
-  <section class="hero" id="hero"><div class="hero-parallax" id="hero-parallax">
-    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Молодь церкви Світло Євангелії</div>
-    <h1 class="hero-title">Графік відвідування<br><em id="hero-year"></em></h1>
-    <p class="hero-sub">Тут зберігається наша спільна історія зустрічей. Натисни на своє ім'я — і побачиш особисту статистику.</p>
-    <blockquote class="hero-quote">
-      «Не дамо припинитися нашим зустрічам, як то дехто намагається. Навпаки, підтримуймо одне одного дедалі дужче. Адже ми бачимо, як наближається День.»
-      <cite>До Євреїв 10:25</cite>
-    </blockquote>
-    <div class="find-me-wrap" id="find-me-wrap">
-      <button class="find-me-btn" onclick="openFindMe()" id="find-me-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span id="find-me-label">Знайди себе у списку</span>
-      </button>
-      <button class="find-me-clear" id="find-me-clear" onclick="clearMe()" title="Скинути вибір" style="display:none">×</button>
-    </div>
-  </div></section>
-
-  <!-- KPI -->
-  <div class="kpi-grid" id="kpi-grid"></div>
-
-  <!-- CHART -->
-  <section class="section" id="sec-chart">
-    <div class="section-head">
-      <h2 class="section-title">Динаміка відвідуваності</h2>
-      <span class="section-meta" id="chart-meta"></span>
-    </div>
-    <div class="chart-card"><div class="chart-wrap"><canvas id="main-chart"></canvas></div></div>
+  <section class="chart" id="chart" aria-label="Скільки людей було на кожній зустрічі">
+    <div class="cols" id="cols"></div>
+    <div class="months" id="chart-months"></div>
+    <p class="readout" id="readout" aria-live="polite"></p>
+    <p class="hint">Один прямокутник – одна людина. Натисни на стовпчик, щоб побачити дату.</p>
   </section>
 
-  <!-- QUOTE 1 -->
-  <div class="quote-divider" id="quote-div-1">
-    «Погляньте, як чудово і приємно, коли брати живуть у злагоді і мирі!»
-    <cite>Псалми 133:1</cite>
-  </div>
+  <figure>
+    <blockquote class="verse">«Не дамо припинитися нашим зустрічам, як то дехто намагається. Навпаки, підтримуймо одне одного дедалі дужче. Адже ми бачимо, як наближається День.»</blockquote>
+    <figcaption>До Євреїв 10:25</figcaption>
+  </figure>
 
-  <!-- HEATMAP -->
-  <section class="section" id="sec-heatmap">
-    <div class="section-head">
-      <h2 class="section-title">Теплова карта</h2>
-      <div class="heatmap-legend">
-        <span><span class="hm-dot" style="background:var(--green);opacity:.8"></span>Присутній</span>
-        <span><span class="hm-dot" style="background:var(--red);opacity:.6"></span>Відсутній</span>
-        <span><span class="hm-dot" style="background:var(--surface-3);border:1px solid var(--border-2)"></span>Тимчасова пауза</span>
+  <section>
+    <div class="people-head">
+      <h2>Учасники</h2>
+      <div class="sort" id="sort" role="group" aria-label="Сортування">
+        <button data-s="rate">За відвідуваністю</button>
+        <button data-s="name">За іменем</button>
       </div>
     </div>
-    <div class="heatmap-card" id="heatmap-wrap"></div>
+    <div class="key">
+      <span><i></i>Присутній</span>
+      <span><i class="k-off"></i>Відсутній</span>
+      <span><i class="k-pause"></i>Тимчасова пауза</span>
+    </div>
+    <div class="axis"><div class="months" id="axis-months"></div></div>
+    <div id="people"></div>
   </section>
 
-  <!-- QUOTE 2 -->
-  <div class="quote-divider" id="quote-div-2">
-    «Господніх заповітів хто додержує — благий, до Господа всім серцем прагне — той щасливий.»
-    <cite>Псалми 119:2</cite>
-  </div>
+  <figure>
+    <blockquote class="verse">«Погляньте, як чудово і приємно, коли брати живуть у злагоді і мирі!»</blockquote>
+    <figcaption>Псалми 133:1</figcaption>
+  </figure>
 
-  <!-- PEOPLE -->
-  <section class="section" id="sec-people">
-    <div class="section-head">
-      <h2 class="section-title">Учасники</h2>
-      <span class="section-meta" id="people-meta"></span>
-    </div>
-    <div class="sort-row">
-      <span class="sort-lbl">Сортувати:</span>
-      <button class="sort-chip active" data-s="rate" onclick="setSort('rate')">За відвідуваністю</button>
-      <button class="sort-chip" data-s="name" onclick="setSort('name')">За іменем</button>
-    </div>
-    <div class="people-grid" id="people-grid"></div>
-  </section>
-
-</div>
+  <footer>
+    <p id="source"></p>
+    <a href="https://docs.google.com/spreadsheets/d/1lCetN_Jy2eOkXbccyPW6TfTGtmdbD2ac1ekHo9KfPGQ/edit" target="_blank" rel="noopener">Відкрити таблицю Google Sheets</a>
+  </footer>
 </main>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <p>Молодь церкви Світло Євангелії · Оновлено <span id="footer-date"></span></p>
-    <p style="margin-top:10px">
-      <a href="https://docs.google.com/spreadsheets/d/1lCetN_Jy2eOkXbccyPW6TfTGtmdbD2ac1ekHo9KfPGQ/edit" 
-         target="_blank" rel="noopener"
-         style="color:var(--accent-2);text-decoration:none;font-size:12px;display:inline-flex;align-items:center;gap:6px;opacity:.8;transition:opacity .2s"
-         onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.8">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        Відкрити таблицю Google Sheets
-      </a>
-    </p>
-  </div>
-</footer>
+<dialog id="person" aria-labelledby="p-name">
+  <div class="d-head"><h2 class="person-name" id="p-name"></h2><button class="text-btn" data-close>Закрити</button></div>
+  <div id="p-body"></div>
+</dialog>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modal" onclick="closeModal(event)">
-  <div class="modal" id="modal-box">
-    <div class="modal-header">
-      <div>
-        <div style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);margin-bottom:6px">Особиста статистика</div>
-        <div class="modal-name" id="modal-name"></div>
-      </div>
-      <button class="modal-close" onclick="closeModal()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div class="modal-stat-row" id="modal-stats"></div>
-      <div class="modal-section-title">Динаміка</div>
-      <div class="modal-chart-wrap"><canvas id="modal-chart"></canvas></div>
-      <div class="modal-section-title">Зустрічі</div>
-      <div class="modal-timeline" id="modal-timeline"></div>
-      <div class="modal-encourage" id="modal-encourage"></div>
-    </div>
-  </div>
-</div>
+<dialog id="find" aria-labelledby="f-title">
+  <div class="d-head"><h2 class="person-name" id="f-title">Хто ти?</h2><button class="text-btn" data-close>Закрити</button></div>
+  <input class="search" id="search" type="search" placeholder="Введи своє ім'я" aria-label="Пошук за іменем" autocomplete="off">
+  <div class="names" id="names"></div>
+</dialog>
 
 <script>
-// ── Google Sheets Live Data ──
-const SHEET_2025 = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_bexjwScluBFUXSEfHUzUpsxXCY1Ls0dyztc_OL4W3PbMJYVFKje2U4rTikn9HqpWULpGqAFsoBlS/pub?gid=0&single=true&output=csv';
-const SHEET_2026 = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_bexjwScluBFUXSEfHUzUpsxXCY1Ls0dyztc_OL4W3PbMJYVFKje2U4rTikn9HqpWULpGqAFsoBlS/pub?gid=391645348&single=true&output=csv';
+// ── Дані з Google-таблиці ──
+const SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_bexjwScluBFUXSEfHUzUpsxXCY1Ls0dyztc_OL4W3PbMJYVFKje2U4rTikn9HqpWULpGqAFsoBlS/pub?single=true&output=csv&gid=';
+const GIDS = ['0', '391645348'];
 
-function parseCSV(text) {
-  // Split rows, handle quoted cells with commas
-  const rows = [];
-  const lines = text.split('\n');
-  for (const line of lines) {
-    const row = [];
-    let cell = '', inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const c = line[i];
-      if (c === '"') { inQ = !inQ; }
-      else if (c === ',' && !inQ) { row.push(cell.trim()); cell = ''; }
-      else { cell += c; }
-    }
-    row.push(cell.trim());
-    rows.push(row);
-  }
-  return rows;
-}
-
-function parseDate(str) {
-  if (!str) return null;
-  // Try YYYY-MM-DD, DD.MM.YYYY, M/D/YYYY etc.
-  str = str.replace(/^["\s]+|["\s]+$/g, '');
-  let d = new Date(str);
-  if (!isNaN(d)) return d.toISOString().slice(0, 10);
-  // DD.MM.YYYY
-  const m = str.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-  if (m) d = new Date(`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`);
-  return isNaN(d) ? null : d.toISOString().slice(0, 10);
-}
-
-function sheetToData(csvText) {
-  const rows = parseCSV(csvText);
-  if (!rows.length) return { dates: [], people: [] };
-
-  const header = rows[0];
-  // Find columns with valid dates
-  const dateCols = [];
-  header.forEach((cell, i) => {
-    if (i === 0) return;
-    const d = parseDate(cell);
-    if (d) dateCols.push({ idx: i, date: d });
-  });
-
-  // Only keep dates where at least one person has 0 or 1
-  const activeCols = dateCols.filter(col =>
-    rows.slice(1).some(row => row[col.idx] === '0' || row[col.idx] === '1')
-  );
-
-  const dates = activeCols.map(c => c.date);
-
-  const people = rows.slice(1).map(row => {
-    const name = (row[0] || '').replace(/^"+|"+$/g, '').trim();
-    if (!name || name === 'ПІБ/Дата') return null;
-    const attendance = {};
-    activeCols.forEach(col => {
-      const v = row[col.idx];
-      attendance[col.date] = v === '1' ? 1 : v === '0' ? 0 : null;
-    });
-    return { name, attendance };
-  }).filter(Boolean);
-
-  return { dates, people };
-}
-
-// ── Embedded fallback data (always works, even locally) ──
+// Збережена копія: показується одразу і тоді, коли таблиця недоступна
 const FALLBACK_DATA = {"2025": {"dates": ["2025-01-04", "2025-01-18", "2025-02-08", "2025-02-15", "2025-02-22", "2025-03-01", "2025-03-22", "2025-03-29", "2025-04-12", "2025-05-03", "2025-05-24", "2025-06-07", "2025-06-14", "2025-06-21", "2025-07-05", "2025-08-16", "2025-08-23", "2025-08-30", "2025-08-30", "2025-09-06", "2025-09-20", "2025-09-27", "2025-10-11", "2025-10-18", "2025-11-01", "2025-11-15", "2025-11-29", "2025-12-27"], "people": [{"name": "Алла", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 1, "2025-08-16": 0, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 1, "2025-12-27": 0}}, {"name": "Альберт", "attendance": {"2025-01-04": 0, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 1, "2025-09-20": 0, "2025-09-27": 1, "2025-10-11": 0, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 0}}, {"name": "Ангеліна", "attendance": {"2025-01-04": 0, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 0, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 0, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 0}}, {"name": "Артем", "attendance": {"2025-01-04": 1, "2025-01-18": 0, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Арсен", "attendance": {"2025-01-04": null, "2025-01-18": null, "2025-02-08": null, "2025-02-15": null, "2025-02-22": null, "2025-03-01": null, "2025-03-22": null, "2025-03-29": null, "2025-04-12": null, "2025-05-03": null, "2025-05-24": null, "2025-06-07": null, "2025-06-14": null, "2025-06-21": null, "2025-07-05": null, "2025-08-16": null, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 0, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 1}}, {"name": "Богдан", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Віка Ільюк", "attendance": {"2025-01-04": 0, "2025-01-18": 1, "2025-02-08": 0, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 0, "2025-08-30": 0, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Віка О", "attendance": {"2025-01-04": 0, "2025-01-18": 0, "2025-02-08": 0, "2025-02-15": 0, "2025-02-22": 0, "2025-03-01": 0, "2025-03-22": 0, "2025-03-29": 0, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 0, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 0, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 0, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 0}}, {"name": "Віка Сінькова", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 0, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Віллі", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 0, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 0, "2025-04-12": 0, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 0}}, {"name": "Віталік", "attendance": {"2025-01-04": null, "2025-01-18": null, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 0, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Вова", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 0, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 0, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Діана", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 0, "2025-08-30": 1, "2025-09-06": 0, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 0, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 0, "2025-12-27": 1}}, {"name": "Еріка", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 0, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 0, "2025-09-20": 1, "2025-09-27": 0, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 1, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 1}}, {"name": "Єва", "attendance": {"2025-01-04": 0, "2025-01-18": 1, "2025-02-08": 0, "2025-02-15": 0, "2025-02-22": 0, "2025-03-01": 0, "2025-03-22": 1, "2025-03-29": 0, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 0, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 0, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 0, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 0}}, {"name": "Єлисей", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Ілля", "attendance": {"2025-01-04": 0, "2025-01-18": 1, "2025-02-08": 0, "2025-02-15": 0, "2025-02-22": 0, "2025-03-01": 0, "2025-03-22": 1, "2025-03-29": 0, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 0, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 0, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 0, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 0}}, {"name": "Катя", "attendance": {"2025-01-04": null, "2025-01-18": null, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Марія", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 0, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 0, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 0, "2025-12-27": 1}}, {"name": "Марта", "attendance": {"2025-01-04": null, "2025-01-18": null, "2025-02-08": null, "2025-02-15": null, "2025-02-22": null, "2025-03-01": null, "2025-03-22": null, "2025-03-29": null, "2025-04-12": null, "2025-05-03": null, "2025-05-24": null, "2025-06-07": null, "2025-06-14": null, "2025-06-21": null, "2025-07-05": null, "2025-08-16": null, "2025-08-23": null, "2025-08-30": null, "2025-09-06": null, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 0, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 1}}, {"name": "Міша Марчук", "attendance": {"2025-01-04": 1, "2025-01-18": 0, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 0, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Міша Москвич", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 0, "2025-02-15": 0, "2025-02-22": 1, "2025-03-01": 0, "2025-03-22": 0, "2025-03-29": 0, "2025-04-12": 0, "2025-05-03": 1, "2025-05-24": 0, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Міша Назарук", "attendance": {"2025-01-04": 1, "2025-01-18": 0, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 1, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 1}}, {"name": "Назар", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 0, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 0, "2025-10-11": 0, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 0, "2025-12-27": 1}}, {"name": "Оля Лис", "attendance": {"2025-01-04": 0, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 1, "2025-11-15": 0, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Оля Назарук", "attendance": {"2025-01-04": 0, "2025-01-18": 0, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 0, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 0, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 0, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 0, "2025-10-18": 1, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Паша", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 0, "2025-02-22": 1, "2025-03-01": 0, "2025-03-22": 0, "2025-03-29": 0, "2025-04-12": 0, "2025-05-03": 0, "2025-05-24": 1, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": null, "2025-07-05": 1, "2025-08-16": 0, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 1, "2025-09-20": 0, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Петро", "attendance": {"2025-01-04": 0, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 0, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 0, "2025-09-27": null, "2025-10-11": 0, "2025-10-18": 1, "2025-11-01": 0, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Руслан", "attendance": {"2025-01-04": 1, "2025-01-18": 0, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 0, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 0, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Сімона", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 0, "2025-09-20": 1, "2025-09-27": 0, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 1, "2025-11-15": 0, "2025-11-29": 0, "2025-12-27": 0}}, {"name": "Софія", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 0, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 1, "2025-11-15": 0, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Таня Дікал", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 0, "2025-02-15": 1, "2025-02-22": 0, "2025-03-01": 1, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 1, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 1, "2025-08-23": 0, "2025-08-30": 1, "2025-09-06": 0, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 0, "2025-10-18": 0, "2025-11-01": 1, "2025-11-15": 1, "2025-11-29": 0, "2025-12-27": 1}}, {"name": "Таня Мельник", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 0, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 0, "2025-05-24": 0, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 1, "2025-11-29": 0, "2025-12-27": 0}}, {"name": "Флора", "attendance": {"2025-01-04": 1, "2025-01-18": 1, "2025-02-08": 1, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 0, "2025-03-22": 1, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 0, "2025-05-24": 1, "2025-06-07": 1, "2025-06-14": 1, "2025-06-21": 1, "2025-07-05": 1, "2025-08-16": 1, "2025-08-23": 1, "2025-08-30": 1, "2025-09-06": 1, "2025-09-20": 1, "2025-09-27": 1, "2025-10-11": 1, "2025-10-18": 1, "2025-11-01": 0, "2025-11-15": 1, "2025-11-29": 1, "2025-12-27": 1}}, {"name": "Яна", "attendance": {"2025-01-04": 0, "2025-01-18": 1, "2025-02-08": 0, "2025-02-15": 1, "2025-02-22": 1, "2025-03-01": 1, "2025-03-22": 0, "2025-03-29": 1, "2025-04-12": 1, "2025-05-03": 0, "2025-05-24": 0, "2025-06-07": 0, "2025-06-14": 0, "2025-06-21": 0, "2025-07-05": 0, "2025-08-16": 0, "2025-08-23": 1, "2025-08-30": 0, "2025-09-06": 0, "2025-09-20": 0, "2025-09-27": 0, "2025-10-11": 0, "2025-10-18": 0, "2025-11-01": 0, "2025-11-15": 0, "2025-11-29": 1, "2025-12-27": 0}}]}, "2026": {"dates": ["2026-01-17", "2026-01-31", "2026-02-07", "2026-02-14", "2026-02-28", "2026-03-07", "2026-03-21", "2026-03-28", "2026-04-18"], "people": [{"name": "Алла", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 1}}, {"name": "Альберт", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Ангеліна", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 0, "2026-02-28": 0, "2026-03-07": 0, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 0}}, {"name": "Артем", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Арсен", "attendance": {"2026-01-17": 0, "2026-01-31": 0, "2026-02-07": 0, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 0, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 0}}, {"name": "Богдан", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Віка Ільюк", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Віка О", "attendance": {"2026-01-17": 0, "2026-01-31": 0, "2026-02-07": 0, "2026-02-14": 0, "2026-02-28": 0, "2026-03-07": 0, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 0}}, {"name": "Віка Сінькова", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Віллі", "attendance": {"2026-01-17": 0, "2026-01-31": 0, "2026-02-07": 1, "2026-02-14": 0, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 0}}, {"name": "Віталік", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Вова", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Діана", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 0, "2026-02-28": 0, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 1}}, {"name": "Еріка", "attendance": {"2026-01-17": 0, "2026-01-31": 0, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Єва", "attendance": {"2026-01-17": 0, "2026-01-31": 0, "2026-02-07": 0, "2026-02-14": null, "2026-02-28": null, "2026-03-07": null, "2026-03-21": null, "2026-03-28": null, "2026-04-18": null}}, {"name": "Єлисей", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Ілля", "attendance": {"2026-01-17": 0, "2026-01-31": 0, "2026-02-07": 0, "2026-02-14": null, "2026-02-28": null, "2026-03-07": null, "2026-03-21": null, "2026-03-28": null, "2026-04-18": null}}, {"name": "Катя", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Марія", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 0, "2026-02-28": 0, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 1}}, {"name": "Марта", "attendance": {"2026-01-17": 1, "2026-01-31": 0, "2026-02-07": 0, "2026-02-14": 0, "2026-02-28": 0, "2026-03-07": 0, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 0}}, {"name": "Міша Марчук", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 0, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 0}}, {"name": "Міша Москвич", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Міша Назарук", "attendance": {"2026-01-17": 0, "2026-01-31": 0, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 0}}, {"name": "Назар", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 0, "2026-02-28": 0, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 1}}, {"name": "Оля Лис", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 0, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 1}}, {"name": "Оля Назарук", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 0}}, {"name": "Паша", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Петро", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 0, "2026-03-21": 1, "2026-03-28": 0, "2026-04-18": 0}}, {"name": "Руслан", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 0}}, {"name": "Сімона", "attendance": {"2026-01-17": 0, "2026-01-31": 0, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Софія", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 1}}, {"name": "Таня Дікал", "attendance": {"2026-01-17": 0, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 0, "2026-02-28": 0, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 1}}, {"name": "Таня Мельник", "attendance": {"2026-01-17": 1, "2026-01-31": 0, "2026-02-07": 1, "2026-02-14": 0, "2026-02-28": 1, "2026-03-07": 1, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 0}}, {"name": "Флора", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 1, "2026-02-14": 1, "2026-02-28": 0, "2026-03-07": 1, "2026-03-21": 1, "2026-03-28": 1, "2026-04-18": 1}}, {"name": "Яна", "attendance": {"2026-01-17": 1, "2026-01-31": 1, "2026-02-07": 0, "2026-02-14": 0, "2026-02-28": 0, "2026-03-07": 0, "2026-03-21": 0, "2026-03-28": 0, "2026-04-18": 0}}]}};
 
-let DATA = JSON.parse(JSON.stringify(FALLBACK_DATA)); // start with embedded
-
-async function loadSheets() {
-  // Render immediately from embedded data
-  renderAll();
-
-  // Then silently try to refresh from Google Sheets
-  try {
-    const [csv2025, csv2026] = await Promise.all([
-      fetch(SHEET_2025).then(r => { if(!r.ok) throw new Error(r.status); return r.text(); }),
-      fetch(SHEET_2026).then(r => { if(!r.ok) throw new Error(r.status); return r.text(); }),
-    ]);
-    const sheetA = sheetToData(csv2025);
-    const sheetB = sheetToData(csv2026);
-
-    // Detect which sheet belongs to which year by checking the dates themselves
-    // This prevents mix-ups regardless of GID order
-    const yearOfA = sheetA.dates.length ? sheetA.dates[0].slice(0,4) : null;
-    const yearOfB = sheetB.dates.length ? sheetB.dates[0].slice(0,4) : null;
-
-    let fresh2025, fresh2026;
-    if(yearOfA==='2025' && yearOfB==='2026') {
-      fresh2025=sheetA; fresh2026=sheetB;
-    } else if(yearOfA==='2026' && yearOfB==='2025') {
-      // sheets were swapped — correct automatically
-      fresh2025=sheetB; fresh2026=sheetA;
-      console.warn('⚠ Sheet GIDs were swapped — auto-corrected by date detection');
-    } else {
-      // fallback: use whichever has more 2025 dates
-      fresh2025 = (yearOfA==='2025' ? sheetA : sheetB);
-      fresh2026 = (yearOfB==='2026' ? sheetB : sheetA);
+function parseCSV(text){
+  return text.split('\n').map(line=>{
+    const row=[]; let cell='', q=false;
+    for(const c of line){
+      if(c==='"') q=!q;
+      else if(c===','&&!q){row.push(cell.trim());cell='';}
+      else cell+=c;
     }
-
-    // Only update if we got real data
-    if(fresh2025.dates.length > 0 || fresh2026.dates.length > 0) {
-      DATA = { '2025': fresh2025.dates.length ? fresh2025 : FALLBACK_DATA['2025'],
-               '2026': fresh2026.dates.length ? fresh2026 : FALLBACK_DATA['2026'] };
-      renderAll(); // re-render with live data
-      console.log('✓ Live data loaded from Google Sheets');
-    }
-  } catch(e) {
-    console.info('Using embedded data (Google Sheets unavailable locally):', e.message);
-    // Already rendered from fallback above — no error shown to user
-  }
+    row.push(cell.trim());
+    return row;
+  });
 }
 
-// ─ State ─
-let year = '2026';
-let sortBy = 'rate';
-let chartInst = null;
-let modalChartInst = null;
+function parseDate(str){
+  str=(str||'').trim();
+  const iso=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  let m;
+  if(m=str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return iso(m[1],m[2],m[3]);
+  if(m=str.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/)) return iso(m[3],m[2],m[1]);
+  if(!str) return null;
+  const d=new Date(str);
+  return isNaN(d)?null:iso(d.getFullYear(),d.getMonth()+1,d.getDate());
+}
 
-// ─ Helpers ─
-const months = ['','Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
-const fmt = d => { const p=d.split('-'); return `${p[2]}.${p[1]}`; };
-const fmtLong = d => { const p=d.split('-'); return `${+p[2]} ${months[+p[1]]} ${p[0]}`; };
-const pct = r => Math.round((r||0)*100);
-const cleanDate = d => d.includes('__dup') ? d.split('__')[0] : d;
+// Формат усередині сторінки: {dates:[…], people:[{name, vals:[1|0|null, …]}]}
+function sheetToData(csv){
+  const rows=parseCSV(csv), body=rows.slice(1);
+  const cols=rows[0].map((c,i)=>({i,date:i?parseDate(c):null}))
+    .filter(c=>c.date&&body.some(r=>r[c.i]==='0'||r[c.i]==='1'));
+  return {
+    dates:cols.map(c=>c.date),
+    people:body.filter(r=>r[0]&&r[0]!=='ПІБ/Дата')
+      .map(r=>({name:r[0],vals:cols.map(c=>r[c.i]==='1'?1:r[c.i]==='0'?0:null)}))
+  };
+}
 
-const QUOTES = [
+const DATA={};
+for(const y in FALLBACK_DATA){
+  const {dates,people}=FALLBACK_DATA[y];
+  DATA[y]={dates,people:people.map(p=>({name:p.name,vals:dates.map(d=>p.attendance[d]??null)}))};
+}
+
+async function loadSheets(){
+  try{
+    const sheets=await Promise.all(GIDS.map(async g=>{
+      const r=await fetch(SHEET+g);
+      if(!r.ok) throw new Error(r.status);
+      return sheetToData(await r.text());
+    }));
+    let fresh=false;
+    sheets.forEach(s=>{ if(s.dates.length){DATA[s.dates[0].slice(0,4)]=s;fresh=true;} });
+    if(fresh){live=true;picked=null;render();}
+  }catch(e){ console.info('Показано збережені дані:',e.message); }
+}
+
+// ── Стан ──
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+};
+let year=Object.keys(DATA).sort().pop(), sortBy='rate', picked=null, live=false;
+let me=store.get('attendance_myname');
+
+// ── Дрібні помічники ──
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const pct=r=>Math.round(r*100)+'%';
+const MON=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
+const MON_OF=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const MON_S=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const mi=d=>+d.slice(5,7)-1;
+const day=d=>+d.slice(8);
+const long=d=>`${day(d)} ${MON_OF[mi(d)]}`;
+function plural(n,one,few,many){
+  const a=n%10,b=n%100;
+  return a===1&&b!==11?one:a>=2&&a<=4&&(b<12||b>14)?few:many;
+}
+const same=(a,b)=>!!a&&!!b&&a.trim()===b.trim();
+
+function compute(){
+  const {dates,people}=DATA[year];
+  const stats=people.map(p=>{
+    const act=p.vals.filter(v=>v!==null), was=act.filter(v=>v===1).length;
+    let miss=0; for(let i=act.length-1;i>=0&&act[i]===0;i--) miss++;
+    let best=0,run=0; act.forEach(v=>{run=v?run+1:0;best=Math.max(best,run)});
+    return {...p,total:act.length,was,rate:act.length?was/act.length:null,miss,best};
+  });
+  const meets=dates.map((date,i)=>{
+    const act=people.filter(p=>p.vals[i]!==null);
+    return {date,total:act.length,was:act.filter(p=>p.vals[i]===1).length};
+  });
+  const active=stats.filter(p=>p.total);
+  return {dates,stats,meets,active,avg:active.reduce((s,p)=>s+p.rate,0)/(active.length||1)};
+}
+
+// Місяці над стовпчиками; підпис ховається, якщо попередній надто близько
+function months(el,dates){
+  el.style.gridTemplateColumns=`repeat(${dates.length},minmax(0,1fr))`;
+  let last=-9;
+  el.innerHTML=dates.map((d,i)=>{
+    if(i&&mi(d)===mi(dates[i-1])) return '';
+    const tight=i-last<2; if(!tight) last=i;
+    return `<span class="${tight?'m-tight':''}${i===dates.length-1?' m-last':''}" style="grid-column:${i+1}">${MON_S[mi(d)]}</span>`;
+  }).join('');
+}
+
+// ── Малювання ──
+function render(){
+  const s=compute(), n=s.dates.length, my=s.stats.find(p=>same(p.name,me));
+  if(picked===null||picked>=n) picked=n-1;
+
+  $('years').innerHTML=Object.keys(DATA).sort().map(y=>`<button class="year" data-y="${y}" aria-pressed="${y===year}">${y}</button>`).join('');
+  $('summary').innerHTML=`<b>${n}</b> ${plural(n,'зустріч','зустрічі','зустрічей')} у ${year} році, <b>${s.active.length}</b> ${plural(s.active.length,'учасник','учасники','учасників')}, середня присутність <b>${pct(s.avg)}</b>.`;
+
+  $('me').innerHTML=my
+    ?`<p class="me-line"><b>${esc(my.name)}</b>, ти на графіку червоним${my.total?`: ${my.was}&nbsp;з&nbsp;${my.total} ${plural(my.total,'зустрічі','зустрічей','зустрічей')}`:''}.</p>
+      <button class="primary" data-open="${esc(my.name)}">Моя статистика</button><button class="text-btn" id="clear">Скинути вибір</button>`
+    :`<button class="primary" id="open-find">Знайди себе у списку</button>`;
+
+  document.body.classList.toggle('many',n>14);
+  document.body.classList.toggle('few',n<=14);
+  $('cols').innerHTML=s.meets.map((m,i)=>{
+    const v=my?my.vals[i]:null;
+    const mine=v===1?'<i class="mine"></i>':v===0?'<i class="missed"></i>':'';
+    return `<button class="col" data-i="${i}" aria-pressed="${i===picked}" aria-label="${long(m.date)}: ${m.was} з ${m.total}">${mine}${'<i></i>'.repeat(m.was-(v===1?1:0))}<span>${m.was}</span></button>`;
+  }).join('');
+  sizeUnits(s);
+  months($('chart-months'),s.dates);
+  readout(s);
+
+  const list=[...s.stats].sort((a,b)=>sortBy==='name'
+    ?a.name.localeCompare(b.name,'uk')
+    :(b.rate??-1)-(a.rate??-1)||a.name.localeCompare(b.name,'uk'));
+  document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sortBy));
+  months($('axis-months'),s.dates);
+  $('people').innerHTML=list.map(p=>`<button class="row${same(p.name,me)?' is-me':''}" data-open="${esc(p.name)}">
+    <span class="n">${esc(p.name)}</span>
+    <span class="c">${p.total?`${p.was} з ${p.total}`:'пауза'}</span>
+    <span class="p">${p.total?pct(p.rate):'–'}</span>
+    <span class="strip" aria-hidden="true">${p.vals.map((v,i)=>`<i class="${v===1?'y':v===0?'':'z'}" title="${long(s.dates[i])}: ${v===1?'присутній':v===0?'відсутній':'тимчасова пауза'}"></i>`).join('')}</span>
+  </button>`).join('');
+
+  const last=s.dates[n-1];
+  $('source').textContent=live
+    ?`Дані з таблиці. Остання зустріч у ній: ${long(last)} ${year}.`
+    :`Показано збережену копію таблиці. Остання зустріч у ній: ${long(last)} ${year}.`;
+}
+
+function sizeUnits(s){
+  const c=$('cols'), max=Math.max(...s.meets.map(m=>m.was))+1;
+  c.style.setProperty('--u',((c.clientHeight-28)/max-1.5).toFixed(2)+'px');
+}
+function readout(s){
+  const m=s.meets[picked];
+  $('readout').innerHTML=m?`${long(m.date)}: <b>${m.was} з ${m.total}</b>, ${pct(m.was/m.total)} присутніх`:'';
+}
+
+// ── Особиста статистика ──
+const QUOTES=[
   {text:'Христос не врятував тебе тому, що ти хороший — Він просить тебе бути хорошим, бо Він спас тебе.'},
   {text:'Не суди іншого за те, що він грішить не так, як ти.'},
   {text:'Як поживає твоя душа?'},
@@ -840,506 +436,93 @@ const QUOTES = [
   {text:'Час — це книга, яку Бог поклав у твої руки. Чи ти уважно читаєш кожну сторінку?'},
   {text:'«Не дамо припинитися нашим зустрічам — підтримуймо одне одного дедалі дужче»', ref:'Євр. 10:25'},
   {text:'«Як чудово і приємно, коли брати живуть у злагоді і мирі!»', ref:'Пс. 133:1'},
-];
-
-// ─ Compute ─
-function compute(y) {
-  const {dates, people} = DATA[y];
-  const meetings = dates.map(d => {
-    const active = people.filter(p => p.attendance[d] !== null && p.attendance[d] !== undefined);
-    const present = active.filter(p => p.attendance[d] === 1);
-    return {date:d, activeCount:active.length, presentCount:present.length, rate: active.length?present.length/active.length:0};
-  });
-  const personStats = people.map(p => {
-    const entries = dates.map(d => ({date:d, val:p.attendance[d]}));
-    const active = entries.filter(e => e.val !== null && e.val !== undefined);
-    const present = active.filter(e => e.val===1);
-    const rate = active.length ? present.length/active.length : null;
-    const activeVals = active.map(e=>e.val);
-    let curStreak=0;
-    for(let i=activeVals.length-1;i>=0;i--){
-      if(activeVals[i]===0) curStreak++;
-      else break;
-    }
-    return {
-      name:p.name, rate, activeCount:active.length,
-      presentCount:present.length, curStreak,
-      isInactive:active.length===0,
-      entries
-    };
-  });
-  const activePeople = personStats.filter(p=>!p.isInactive);
-  const avgRate = activePeople.length ? activePeople.reduce((s,p)=>s+(p.rate||0),0)/activePeople.length : 0;
-  return {dates, meetings, personStats, avgRate, totalMeetings:dates.length, activePeopleCount:activePeople.length, total:people.length};
-}
-
-// ─ KPI ─
-function renderKPI(s) {
-  document.getElementById('kpi-grid').innerHTML = [
-    {icon:'<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>',
-     cls:'c-accent', lbl:'Зустрічей у році', val:s.totalMeetings, sub:'відбулося'},
-    {icon:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
-     cls:'c-green', lbl:'Середня присутність', val:`${pct(s.avgRate)}%`, sub:'учасників на зустрічі'},
-    {icon:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-     cls:'c-accent', lbl:'Учасників спільноти', val:s.activePeopleCount, sub:`у спільноті`},
-  ].map((c,i)=>`
-    <div class="kpi-card" style="transition-delay:${i*.07+.08}s">
-      <div class="kpi-icon ${c.cls}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></div>
-      <div class="kpi-label">${c.lbl}</div>
-      <div class="kpi-val">${c.val}</div>
-      <div class="kpi-sub">${c.sub}</div>
-    </div>
-  `).join('');
-  setTimeout(()=>document.querySelectorAll('.kpi-card').forEach(el=>el.classList.add('vis')),80);
-}
-
-// ─ Chart ─
-function renderChart(s) {
-  document.getElementById('chart-meta').textContent = `${s.totalMeetings} зустрічей`;
-  const dark = document.documentElement.dataset.theme === 'dark';
-  const gc = dark?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)';
-  const tc = dark?'#444':'#bbb';
-  const ac = dark?'#7c6af7':'#5b4fe8';
-
-  if(chartInst){chartInst.destroy();chartInst=null;}
-  const ctx = document.getElementById('main-chart').getContext('2d');
-  const grad = ctx.createLinearGradient(0,0,0,260);
-  grad.addColorStop(0, dark?'rgba(124,106,247,.25)':'rgba(91,79,232,.15)');
-  grad.addColorStop(1,'rgba(124,106,247,0)');
-
-  chartInst = new Chart(ctx, {
-    type:'line',
-    data:{
-      labels: s.meetings.map(m=>fmt(cleanDate(m.date))),
-      datasets:[{
-        label:'% присутніх', data:s.meetings.map(m=>Math.round(m.rate*100)),
-        borderColor:ac, backgroundColor:grad, borderWidth:2,
-        pointBackgroundColor:ac, pointBorderColor:dark?'#16161a':'#fff', pointBorderWidth:2,
-        pointRadius:5, pointHoverRadius:7, fill:true, tension:.35
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      interaction:{mode:'index',intersect:false},
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          backgroundColor:dark?'#1e1e24':'#fff',
-          borderColor:dark?'#36364050':'#e0e0ea',
-          borderWidth:1,
-          titleColor:dark?'#eeeef2':'#111',
-          bodyColor:dark?'#8888a0':'#666',
-          padding:14,
-          callbacks:{
-            title:items=>fmtLong(cleanDate(s.meetings[items[0].dataIndex].date)),
-            label:item=>` ${item.raw}% присутніх · ${s.meetings[item.dataIndex].presentCount} осіб`
-          }
-        }
-      },
-      scales:{
-        x:{grid:{color:gc},ticks:{color:tc,font:{size:11},maxRotation:45}},
-        y:{min:0,max:100,grid:{color:gc},ticks:{color:tc,font:{size:11},callback:v=>v+'%',stepSize:25}}
-      }
-    }
-  });
-}
-
-// ─ Heatmap ─
-function renderHeatmap(s) {
-  const sorted = [...s.personStats].sort((a,b)=>(b.rate||0)-(a.rate||0));
-  const dateHeader = s.dates.map(d=>{
-    const display = d.includes('__dup') ? fmt(d.split('__')[0])+'*' : fmt(d);
-    return `<th class="hm-date-th"><div class="hm-date-inner">${display}</div></th>`;
-  }).join('');
-  const rows = sorted.map(p=>{
-    const cells = p.entries.map(e=>{
-      if(e.val===1) return `<td class="hm-cell-td"><div class="hm-dot-cell c-present" title="${p.name} · ${fmtLong(cleanDate(e.date))} · Присутній"></div></td>`;
-      if(e.val===0) return `<td class="hm-cell-td"><div class="hm-dot-cell c-absent" title="${p.name} · ${fmtLong(cleanDate(e.date))} · Відсутній"></div></td>`;
-      return `<td class="hm-cell-td"><div class="hm-dot-cell c-pause" title="${p.name} · Тимчасова пауза"></div></td>`;
-    }).join('');
-    return `<tr>
-      <td class="hm-name-td" onclick="openModal('${p.name.replace(/'/g,"\'")}')">
-        <span class="name-link">${p.name}</span>
-      </td>${cells}
-    </tr>`;
-  }).join('');
-
-  document.getElementById('heatmap-wrap').innerHTML = `
-    <table class="hm-table">
-      <thead><tr><th class="hm-name-th"></th>${dateHeader}</tr></thead>
-      <tbody>${rows}</tbody>
-    </table>`;
-}
-
-// ─ People ─
-function renderPeople(s) {
-  let sorted = [...s.personStats];
-  document.getElementById('people-meta').textContent = `${s.activePeopleCount} учасників`;
-  if(sortBy==='rate') sorted.sort((a,b)=>{
-    if(a.isInactive&&!b.isInactive) return 1;
-    if(!a.isInactive&&b.isInactive) return -1;
-    return (b.rate||0)-(a.rate||0);
-  });
-  else sorted.sort((a,b)=>a.name.localeCompare(b.name,'uk'));
-
-  document.getElementById('people-grid').innerHTML = sorted.map((p,i)=>{
-    const r = p.isInactive ? null : p.rate;
-    const rateTxt = r===null ? '—' : pct(r)+'%';
-    const rateCls = r===null?'g-pause':r>=.75?'g-high':r>=.5?'g-mid':'g-low';
-    const subTxt = p.isInactive ? 'Тимчасова пауза' : `${p.presentCount} з ${p.activeCount} зустрічей`;
-    const hint = p.isInactive ? '' : p.curStreak>=3 ? `<div class="pcard-hint">Чекаємо тебе на наступній зустрічі 🤍</div>` : '';
-
-    const dots = p.entries.map(e=>{
-      if(e.val===1) return '<span class="md p"></span>';
-      if(e.val===0) return '<span class="md a"></span>';
-      return '<span class="md i"></span>';
-    }).join('');
-
-    return `<div class="pcard" style="transition-delay:${Math.min(i*.025,.4)}s" onclick="openModal('${p.name.replace(/'/g,"\'")}')">
-      <div class="pcard-top"><div class="pcard-name">${p.name}</div></div>
-      <div class="pcard-rate ${rateCls}">${rateTxt}</div>
-      <div class="pcard-sub">${subTxt}</div>
-      <div class="mini-dots">${dots}</div>
-      ${hint}
-    </div>`;
-  }).join('');
-
-  setTimeout(()=>document.querySelectorAll('.pcard').forEach(el=>el.classList.add('vis')),50);
-}
-
-// ─ Modal ─
-function openModal(name) {
-  const s = compute(year);
-  const p = s.personStats.find(x=>x.name===name);
-  if(!p) return;
-
-  document.getElementById('modal-name').textContent = p.name;
-  const active = p.entries.filter(e=>e.val!==null&&e.val!==undefined);
-  const present = active.filter(e=>e.val===1);
-  const r = p.isInactive ? null : p.rate;
-
-  // Extended stats
-  const allStats = compute(year).personStats;
-  const ranked = [...allStats].filter(x=>x.rate!==null).sort((a,b)=>(b.rate||0)-(a.rate||0));
-  const rank = ranked.findIndex(x=>x.name===name)+1;
-  const rankStr = rank>0 ? '#'+rank+' з '+ranked.length : '—';
-
-  // Best month
-  const monthTotals = {};
-  p.entries.forEach(e=>{
-    if(e.val===null||e.val===undefined) return;
-    const m = e.date.slice(0,7);
-    if(!monthTotals[m]) monthTotals[m]={p:0,t:0};
-    monthTotals[m].t++;
-    if(e.val===1) monthTotals[m].p++;
-  });
-  let bestMonth='—', bestRate=-1;
-  Object.entries(monthTotals).forEach(([m,v])=>{
-    if(v.t>=2 && v.p/v.t>bestRate){ bestRate=v.p/v.t; bestMonth=months[+m.slice(5)]+' '+m.slice(0,4); }
-  });
-
-  // Max consecutive presence streak
-  const activeValsForStreak = active.map(e=>e.val);
-  let maxStreak=0, curS=0;
-  activeValsForStreak.forEach(v=>{ if(v===1){curS++;maxStreak=Math.max(maxStreak,curS);}else curS=0; });
-
-  // Current trailing streak (misses in a row at end)
-  let curMiss=0;
-  for(let i=activeValsForStreak.length-1;i>=0;i--){
-    if(activeValsForStreak[i]===0) curMiss++; else break;
-  }
-
-  document.getElementById('modal-stats').innerHTML = [
-    {val: r===null?'—':pct(r)+'%', lbl:'Відвідуваність', cls: r===null?'':r>=.75?'c-green':'c-amber'},
-    {val: present.length+'/'+active.length, lbl:'Присутній / Всього', cls:'c-green'},
-    {val: rankStr, lbl:'Місце в групі', cls: rank===1?'c-green':rank<=3?'c-amber':''},
-    {val: maxStreak>0?maxStreak+'🔥':'—', lbl:'Найдовша серія', cls:''},
-    {val: curMiss>0?curMiss+' пропуск'+(curMiss===1?'':'ів'):'✓ В стрічці', lbl:'Зараз', cls:curMiss===0?'c-green':curMiss>=3?'c-amber':''},
-    {val: bestMonth, lbl:'Кращий місяць', cls:''},
-  ].map(c=>`<div class="modal-stat">
-    <div class="modal-stat-val ${c.cls}" style="font-size:clamp(16px,3.5vw,24px);word-break:break-word">${c.val}</div>
-    <div class="modal-stat-lbl">${c.lbl}</div>
-  </div>`).join('');
-
-  // Mini chart
-  if(modalChartInst){modalChartInst.destroy();modalChartInst=null;}
-  const activeMeetings = p.entries.filter(e=>e.val!==null&&e.val!==undefined);
-  if(activeMeetings.length>0){
-    const dark=document.documentElement.dataset.theme==='dark';
-    const ctx2=document.getElementById('modal-chart').getContext('2d');
-    const grad2=ctx2.createLinearGradient(0,0,0,160);
-    grad2.addColorStop(0,dark?'rgba(52,211,153,.3)':'rgba(5,150,105,.2)');
-    grad2.addColorStop(1,'rgba(52,211,153,0)');
-    modalChartInst=new Chart(ctx2,{
-      type:'bar',
-      data:{
-        labels:activeMeetings.map(e=>fmt(cleanDate(e.date))),
-        datasets:[{
-          data:activeMeetings.map(e=>e.val),
-          backgroundColor:activeMeetings.map(e=>e.val===1?(dark?'rgba(52,211,153,.7)':'rgba(5,150,105,.6)'):'rgba(248,113,113,.5)'),
-          borderRadius:4, borderSkipped:false,
-        }]
-      },
-      options:{
-        responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{
-          backgroundColor:dark?'#1e1e24':'#fff',
-          borderColor:dark?'#36364050':'#e0e0ea',borderWidth:1,
-          titleColor:dark?'#eeeef2':'#111',bodyColor:dark?'#8888a0':'#666',
-          padding:10,
-          callbacks:{
-            title:items=>fmtLong(cleanDate(activeMeetings[items[0].dataIndex].date)),
-            label:item=>item.raw===1?' Присутній':' Відсутній'
-          }
-        }},
-        scales:{
-          x:{display:true,grid:{display:false},ticks:{color:dark?'#444':'#bbb',font:{size:9},maxRotation:45}},
-          y:{display:false,min:-0.1,max:1.5}
-        }
-      }
-    });
-  }
-
-  // Timeline dots
-  document.getElementById('modal-timeline').innerHTML = p.entries.map(e=>{
-    const cls = e.val===1?'p':e.val===0?'a':'i';
-    const label = fmt(cleanDate(e.date));
-    return `<div class="tl-item"><div class="tl-dot ${cls}" title="${fmtLong(cleanDate(e.date))}"></div><span>${label}</span></div>`;
-  }).join('');
-
-  // Random personalized quote – changes per name+time combo
-  // Different per person, advances each click
-  if(!openModal._clicks) openModal._clicks = {};
-  openModal._clicks[name] = ((openModal._clicks[name] || 0) + 1);
-  const nameHash = name.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
-  const qSeed = (nameHash + openModal._clicks[name]) % QUOTES.length;
-  const encourage = QUOTES[qSeed];
-  document.getElementById('modal-encourage').innerHTML =
-    `${encourage.text}${encourage.ref ? '<cite>'+encourage.ref+'</cite>' : ''}`;
-
-  document.getElementById('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal(e) {
-  if(e && e.target !== document.getElementById('modal')) return;
-  document.getElementById('modal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e=>{if(e.key==='Escape') closeModal();});
-
-// ─ Sort ─
-function setSort(s) {
-  sortBy=s;
-  document.querySelectorAll('.sort-chip').forEach(b=>b.classList.toggle('active',b.dataset.s===s));
-  renderPeople(compute(year));
-}
-
-// ─ Year ─
-function switchYear(y) {
-  if(y===year) return;
-  year=y;
-  document.querySelectorAll('.year-btn').forEach(b=>b.classList.toggle('active',b.dataset.year===y));
-  document.getElementById('hero-year').textContent = y;
-  renderAll();
-}
-
-// ─ Theme ─
-function toggleTheme() {
-  const d = document.documentElement;
-  d.dataset.theme = d.dataset.theme==='dark'?'light':'dark';
-  const s=compute(year);
-  renderChart(s);
-  if(modalChartInst){
-    const name=document.getElementById('modal-name').textContent;
-    if(name) openModal(name);
-  }
-}
-
-// ─ Full render ─
-function renderAll() {
-  const s=compute(year);
-  renderKPI(s); renderChart(s); renderHeatmap(s); renderPeople(s);
-}
-
-// ─ Intersection Observer ─
-const obs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('vis');});
-},{threshold:.05});
-document.querySelectorAll('.hero,.section').forEach(el=>obs.observe(el));
-
-// ─ Init ─
-document.getElementById('footer-date').textContent = new Date().toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'});
-const has2026 = DATA['2026']?.dates?.length>0;
-year = has2026?'2026':'2025';
-document.querySelectorAll('.year-btn').forEach(b=>b.classList.toggle('active',b.dataset.year===year));
-document.getElementById('hero-year').textContent = year;
-loadSheets();
-
-// duplicate ticker for seamless scroll
-const ticker=document.getElementById('ticker');
-
-// ── PARALLAX ──
-const heroParallax = document.getElementById('hero-parallax');
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if(!ticking){
-    requestAnimationFrame(()=>{
-      const y = window.scrollY;
-      if(heroParallax && y < 600){
-        heroParallax.style.transform = `translateY(${y * 0.22}px)`;
-        heroParallax.style.opacity = Math.max(0, 1 - y / 500);
-      }
-      ticking = false;
-    });
-    ticking = true;
-  }
-}, {passive:true});
-
-// ── SMOOTH CARD STAGGER on scroll ──
-const cardObs = new IntersectionObserver((entries)=>{
-  entries.forEach((e,i)=>{
-    if(e.isIntersecting){
-      setTimeout(()=>e.target.classList.add('vis'), i * 40);
-      cardObs.unobserve(e.target);
-    }
-  });
-},{threshold:.05, rootMargin:'0px 0px -40px 0px'});
-
-function observeCards(){
-  document.querySelectorAll('.pcard:not(.vis),.kpi-card:not(.vis)').forEach(el=>cardObs.observe(el));
-}
-// re-run after render
-const origRenderAll = renderAll;
-window.renderAll = function(){origRenderAll(); setTimeout(observeCards, 100);}
-setTimeout(observeCards, 300);
-
-
-// ── ЗНАЙДИ СЕБЕ ──
-const PERSONAL_QUOTES = [
-  {text:'«Не дамо припинитися нашим зустрічам, навпаки, підтримуймо одне одного дедалі дужче»', ref:'Євр. 10:25'},
-  {text:'«Погляньте, як чудово і приємно, коли брати живуть у злагоді і мирі!»', ref:'Пс. 133:1'},
   {text:'«Господніх заповітів хто додержує — благий, до Господа всім серцем прагне — той щасливий»', ref:'Пс. 119:2'},
 ];
+const clicks={};
 
-let myName = localStorage.getItem('attendance_myname') || null;
+function openPerson(name){
+  const s=compute(), p=s.stats.find(x=>x.name===name);
+  if(!p) return;
+  const self=same(name,me);
+  const rank=p.total?1+s.active.filter(x=>x.rate>p.rate).length:0;
 
-function updateFindMeBtn(){
-  const btn = document.getElementById('find-me-btn');
-  const lbl = document.getElementById('find-me-label');
-  const clr = document.getElementById('find-me-clear');
-  if(!btn) return;
-  if(myName){
-    lbl.textContent = myName;
-    btn.classList.add('selected');
-    if(clr) clr.style.display = 'flex';
-  } else {
-    lbl.textContent = 'Знайди себе у списку';
-    btn.classList.remove('selected');
-    if(clr) clr.style.display = 'none';
+  const by={};
+  s.dates.forEach((d,i)=>{(by[mi(d)]??=[]).push({d,v:p.vals[i]})});
+  let best=null,bestR=0;
+  for(const m in by){
+    const a=by[m].filter(x=>x.v!==null), r=a.filter(x=>x.v).length/a.length;
+    if(a.length>=2&&r>bestR){bestR=r;best=m;}
   }
+  const facts=p.total?[
+    ['Відвідуваність',pct(p.rate)],
+    ['Місце в групі',`${rank} з ${s.active.length}`],
+    ['Найдовша серія',p.best?`${p.best} ${plural(p.best,'зустріч','зустрічі','зустрічей')}`:'–'],
+    ['Зараз',p.miss?`${p.miss} ${plural(p.miss,'пропуск','пропуски','пропусків')}`:'без пропусків'],
+    ['Кращий місяць',best===null?'–':MON[best]]
+  ]:[];
+
+  clicks[name]=(clicks[name]||0)+1;
+  const q=QUOTES[([...name].reduce((a,c)=>a+c.charCodeAt(0),0)+clicks[name])%QUOTES.length];
+
+  $('p-name').textContent=p.name;
+  $('person').classList.toggle('is-self',self);
+  $('p-body').innerHTML=`
+    <p class="score">${p.total?`${p.was} з ${p.total} ${plural(p.total,'зустрічі','зустрічей','зустрічей')}`:'Тимчасова пауза'}</p>
+    <dl class="facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
+    <div class="cal">${Object.keys(by).map(m=>`<div><h3>${MON[m]}</h3><ul>${by[m].map(x=>`<li class="${x.v===1?'y':x.v===0?'':'z'}" aria-label="${long(x.d)}: ${x.v===1?'присутній':x.v===0?'відсутній':'пауза'}">${day(x.d)}</li>`).join('')}</ul></div>`).join('')}</div>
+    <p class="word">${p.miss>=3?'Чекаємо тебе на наступній зустрічі. ':''}${q.text}${q.ref?`<cite>${q.ref}</cite>`:''}</p>
+    ${self?'':`<p class="d-foot"><button class="text-btn" data-self="${esc(p.name)}">Це я, показати мене на графіку</button></p>`}`;
+  show('person');
 }
 
-function clearMe(){
-  myName = null;
-  localStorage.removeItem('attendance_myname');
-  updateFindMeBtn();
+function setMe(name){me=name;store.set('attendance_myname',name);render();}
+function show(id){const d=$(id);if(!d.open)d.showModal();d.scrollTop=0;document.body.classList.add('locked');}
+document.querySelectorAll('dialog').forEach(d=>{
+  d.addEventListener('close',()=>document.body.classList.remove('locked'));
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close();});
+});
+
+function names(q=''){
+  const list=compute().stats.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase()))
+    .sort((a,b)=>a.name.localeCompare(b.name,'uk'));
+  $('names').innerHTML=list.length
+    ?list.map(p=>`<button data-self="${esc(p.name)}"><span>${esc(p.name)}</span><span class="p">${p.total?pct(p.rate):'–'}</span></button>`).join('')
+    :'<p>Такого імені немає у списку. Спробуй написати його інакше.</p>';
 }
 
-function openFindMe(){
-  document.getElementById('find-modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  document.getElementById('find-search').value = '';
-  renderNameList('');
-  setTimeout(()=>document.getElementById('find-search').focus(), 100);
-}
-
-function closeFindModal(e){
-  if(e && e.target !== document.getElementById('find-modal')) return;
-  document.getElementById('find-modal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function filterNames(q){ renderNameList(q); }
-
-function renderNameList(q){
-  const s = compute(year);
-  const list = document.getElementById('find-list');
-  const filtered = s.personStats
-    .filter(p => !q || p.name.toLowerCase().includes(q.toLowerCase()))
-    .sort((a,b) => a.name.localeCompare(b.name,'uk'));
-
-  list.innerHTML = filtered.map(p => {
-    const isSel = p.name.trim() === (myName||'').trim();
-    const rateStr = p.isInactive ? '—' : pct(p.rate||0)+'%';
-    return `<div class="find-name-item ${isSel?'selected-me':''}" onclick="selectMe('${p.name.replace(/'/g,"\'")}')">
-      <span>${p.name}</span>
-      <span class="item-rate">${rateStr}</span>
-    </div>`;
-  }).join('');
-}
-
-function selectMe(name){
-  myName = name;
-  localStorage.setItem('attendance_myname', name);
-  document.getElementById('find-modal').classList.remove('open');
-  document.body.style.overflow = '';
-  updateFindMeBtn();
-  openModal(name);
-}
-
-// Enrich modal with rank when it is "me"
-const _origOpen = openModal;
-openModal = function(name){
-  _origOpen(name);
-  if(myName && name.trim() === myName.trim()){
-    const s = compute(year);
-    const ranked = [...s.personStats]
-      .filter(p=>!p.isInactive && p.rate!==null)
-      .sort((a,b)=>(b.rate||0)-(a.rate||0));
-    const rank = ranked.findIndex(p=>p.name.trim()===name.trim())+1;
-    if(rank>0){
-      const old = document.getElementById('my-rank-badge');
-      if(old) old.remove();
-      const badge = document.createElement('div');
-      badge.id = 'my-rank-badge';
-      badge.style.cssText='display:inline-flex;align-items:center;gap:8px;background:var(--accent-dim);border:1px solid var(--accent);border-radius:100px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--accent-2);margin-bottom:16px;font-family:"Onest",sans-serif';
-      badge.innerHTML=`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> ${rank} місце з ${ranked.length} учасників`;
-      const mb = document.querySelector('#modal-box .modal-body');
-      if(mb) mb.insertBefore(badge, mb.firstChild);
-    }
+// ── Події ──
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.y){year=b.dataset.y;picked=null;render();document.querySelector(`[data-y="${year}"]`).focus({preventScroll:true});}
+  else if(b.dataset.s){sortBy=b.dataset.s;render();}
+  else if(b.dataset.i){
+    picked=+b.dataset.i;
+    document.querySelectorAll('.col').forEach(c=>c.setAttribute('aria-pressed',c===b));
+    readout(compute());
   }
-};
+  else if(b.dataset.self){
+    b.closest('dialog').close(); setMe(b.dataset.self);
+    $('me').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }
+  else if(b.dataset.open) openPerson(b.dataset.open);
+  else if(b.id==='open-find'){$('search').value='';names();show('find');}
+  else if(b.id==='clear') setMe(null);
+  else if(b.id==='theme'){
+    const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=t; store.set('attendance_theme',t); themeLabel();
+  }
+});
+$('search').addEventListener('input',e=>names(e.target.value));
+addEventListener('resize',()=>sizeUnits(compute()));
+function themeLabel(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  $('theme').textContent=dark?'Світла тема':'Темна тема';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#0E1738':'#F4F6FA';
+}
 
-document.addEventListener('keydown', e=>{if(e.key==='Escape'){closeFindModal();closeModal();}});
-setTimeout(updateFindMeBtn, 500);
-
+themeLabel();
+render();
+loadSheets();
 </script>
-
-<!-- FIND ME MODAL -->
-<div class="modal-overlay" id="find-modal" onclick="closeFindModal(event)">
-  <div class="modal" id="find-modal-box" style="max-width:480px">
-    <div class="modal-header">
-      <div>
-        <div style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);margin-bottom:6px;font-family:'Onest',sans-serif">Хто ти?</div>
-        <div class="modal-name" style="font-size:22px">Знайди себе у списку</div>
-      </div>
-      <button class="modal-close" onclick="closeFindModal()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div style="position:relative;margin-bottom:16px">
-        <input id="find-search" type="text" placeholder="Введи своє ім'я або вибери зі списку..."
-          style="width:100%;padding:12px 16px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:var(--r-sm);color:var(--text);font-family:'Manrope',sans-serif;font-size:15px;outline:none;transition:border-color var(--t)"
-          oninput="filterNames(this.value)"
-          onfocus="this.style.borderColor='var(--accent)'"
-          onblur="this.style.borderColor='var(--border-2)'">
-      </div>
-      <div id="find-list" style="display:flex;flex-direction:column;gap:4px;max-height:320px;overflow-y:auto"></div>
-    </div>
-  </div>
-</div>
-
 </body>
 </html>
