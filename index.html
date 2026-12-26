@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Графік відвідування – молодь церкви Світло Євангелії</title>
 <meta name="description" content="Графік відвідування молоді церкви Світло Євангелії. Знайди себе у списку та переглянь особисту статистику.">
-<meta name="theme-color" content="#F4F6FA">
+<meta name="theme-color" content="#FFD426">
 
 <!-- Open Graph (Telegram, Viber, WhatsApp, Facebook) -->
 <meta property="og:type" content="website">
@@ -21,218 +21,217 @@
 <meta name="twitter:description" content="Молодь церкви Світло Євангелії. Знайди себе у списку">
 <meta name="twitter:image" content="https://antoneva-lab.github.io/attendance-dashboard/og-image.png">
 
-<link rel="preload" href="fonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 try{const t=localStorage.getItem('attendance_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 </script>
 <style>
-@font-face{font-family:'Fixel Display';src:url('fonts/FixelDisplay-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Sofia XC';src:url('fonts/sofia-sans-extra-condensed-cyrillic-900-normal.woff2') format('woff2');font-weight:900;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:'Sofia XC';src:url('fonts/sofia-sans-extra-condensed-latin-900-normal.woff2') format('woff2');font-weight:900;font-display:swap;unicode-range:U+0-2FF,U+2000-206F}
 @font-face{font-family:'Fixel Text';src:url('fonts/FixelText-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Fixel Text';src:url('fonts/FixelText-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --paper:#F4F6FA;   /* полярний білий */
-  --sheet:#FFFFFF;
-  --ink:#101B45;
-  --soft:#566084;
-  --line:#D5DBE8;
-  --off:#DCE2EE;     /* не було на зустрічі */
-  --blue:#2340C7;    /* був на зустрічі */
-  --band:#E3E8F6;
-  --me:#DB1F35;      /* ти */
-  --on-blue:#FFFFFF;
+  --yellow:#FFD426;--tomato:#FF6A45;--pink:#FF9FD0;--sky:#6CCBFF;--mint:#3FD89A;--white:#FFFFFF;
+  --night:#1C1B3A;
+  --page:var(--yellow);   /* тло */
+  --ink:var(--night);     /* текст на тлі */
+  --panel:var(--night);   /* великі блоки */
+  --on-panel:#FFFFFF;
+  --dim:#B9B8D6;          /* другорядне на блоках */
+  --hole:#4A497A;         /* не було на зустрічі */
+  --band:#34335F;
 }
-[data-theme="dark"]{
-  --paper:#0E1738;
-  --sheet:#172250;
-  --ink:#F1F4FC;
-  --soft:#A9B4DA;
-  --line:#2B3870;
-  --off:#26326A;
-  --blue:#91A7FF;
-  --band:#1B2759;
-  --me:#FF5C6C;
-  --on-blue:#0E1738;
-}
+[data-theme="dark"]{--page:#100F26;--ink:#FFFFFF;--panel:#201F45}
 
-html{-webkit-text-size-adjust:100%;color-scheme:light}
-[data-theme="dark"]{color-scheme:dark}
-body{font:400 17px/1.5 'Fixel Text',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* У кожної людини свій колір */
+.c0{--c:var(--tomato)}.c1{--c:var(--sky)}.c2{--c:var(--yellow)}.c3{--c:var(--pink)}.c4{--c:var(--mint)}.c5{--c:var(--white)}
+
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.45 'Fixel Text',system-ui,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 body.locked{overflow:hidden}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
-:focus-visible:not(h2){outline:3px solid var(--me);outline-offset:3px;border-radius:4px}
+:focus-visible:not(h2){outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
 h2:focus{outline:0}
-h1,h2,.verse,.person-name,.score{font-family:'Fixel Display',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,.verse,.year,.score,.readout b,.primary{font-family:'Sofia XC','Arial Narrow',sans-serif;font-weight:900;letter-spacing:-.005em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 12px}
+.text-btn{min-height:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 
-/* Верх сторінки */
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px;font-size:15px}
-.text-btn{min-height:44px;white-space:nowrap;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.text-btn:hover{color:var(--ink)}
-h1{font-size:clamp(40px,12.9vw,104px);line-height:.94;margin:8px 0 10px -.04em}
-.years{display:flex;gap:26px}
-.year{font-size:22px;font-weight:600;color:var(--soft);min-height:44px;border-bottom:3px solid transparent}
-.year[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
-.summary{line-height:1.4;max-width:36em;margin:12px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px;padding:calc(2px + env(safe-area-inset-top)) 16px 0}
+.hero{position:relative;padding:0 4px}
+h1{font-size:min(21.5vw,108px);line-height:.84;margin:4px 0 14px -.02em}
+.years{position:absolute;right:4px;top:.4vw;display:flex;gap:6px}
+.year{font-size:25px;line-height:1;height:46px;padding:0 13px 2px;border-radius:23px;border:2.5px solid var(--ink)}
+.year[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+.summary{line-height:1.35;margin-bottom:14px}
 .summary b{font-weight:600}
 
-/* Знайти себе */
-.me{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px}
-.me:empty{display:none}
-.bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--paper);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.bar .primary{width:100%;text-align:center}
-body{padding-bottom:calc(73px + env(safe-area-inset-bottom))}
-.primary{background:var(--blue);color:var(--on-blue);font-weight:600;min-height:52px;padding:0 24px;border-radius:10px}
-.primary:active{background:var(--ink);color:var(--paper)}
-.me-line{flex:1 1 100%;font-size:19px}
-.me-line b{color:var(--me);font-weight:600}
+.bar{position:fixed;inset:auto 0 0;z-index:5;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.primary{pointer-events:auto;display:block;width:100%;height:60px;border-radius:30px;padding-bottom:3px;background:var(--tomato);color:var(--night);font-size:29px;line-height:1;text-align:center;box-shadow:0 0 0 5px var(--page);transition:transform .15s}
+.primary:active{transform:scale(.97)}
 
-/* Графік: один квадратик – одна людина */
-.chart{margin:18px 0 22px}
-.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:clamp(210px,36svh,330px);touch-action:pan-y;user-select:none;-webkit-user-select:none;border-bottom:2px solid var(--ink)}
-.col{display:flex;flex-direction:column-reverse;gap:1.5px;height:100%;padding:0 1.5px 3px;min-width:0;border-radius:4px 4px 0 0}
-.few .col{padding-left:3px;padding-right:3px}
+.panel{background:var(--panel);color:var(--on-panel);border-radius:28px;padding:16px 14px 18px}
+
+.readout{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.readout b{font-size:34px;line-height:1}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:clamp(200px,34svh,330px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.col{display:flex;flex-direction:column-reverse;gap:2px;height:100%;padding:4px 1.5px;min-width:0;border-radius:10px}
+.few .col{padding:4px 3px}
 .col[aria-pressed="true"]{background:var(--band)}
-.col i{display:block;flex:0 0 var(--u);background:var(--blue);border-radius:1.5px}
-.col i.mine{background:var(--me)}
-.col i.missed{background:none;box-shadow:inset 0 0 0 1.5px var(--me)}
-.col span{font-size:13px;line-height:1;font-weight:600;text-align:center;padding-bottom:4px;color:var(--soft)}
-.col[aria-pressed="true"] span{color:var(--ink)}
+.col i{display:block;flex:0 0 var(--u);background:var(--c);border-radius:99px}
+.col span{font-size:13px;line-height:1;font-weight:600;text-align:center;padding-bottom:3px;color:var(--dim)}
+.col[aria-pressed="true"] span{color:#fff}
 .many .col span{display:none}
-.months{display:grid;font-size:12px;letter-spacing:-.01em;color:var(--soft);padding-top:6px;line-height:1.3}
+/* Коли вибрано себе, решта натовпу тихішає */
+.has-me .col i:not(.mine):not(.missed){background:#54538A}
+.has-me .col[aria-pressed="true"] i:not(.mine):not(.missed){background:#7675AE}
+.col i.mine,.col i.missed{flex-basis:calc(var(--u)*2.4)}
+.col i.missed{background:none;box-shadow:inset 0 0 0 2px var(--c)}
+.enter .col i{animation:land .45s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--x)*22ms + var(--y)*7ms)}
+.jump .col i.mine{animation:jump .55s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--x)*24ms)}
+@keyframes land{from{transform:translateY(-46px);opacity:0}}
+@keyframes jump{40%{transform:translateY(-16px) scale(1.25)}}
+.months{display:grid;font-size:12px;letter-spacing:-.01em;color:var(--dim);padding-top:5px;line-height:1.3}
 .months span{white-space:nowrap;padding-left:2px;min-width:0}
 .many .m-tight{visibility:hidden}
 .months .m-last{justify-self:end;padding:0}
-.readout{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
-.readout b{font:800 24px/1.2 'Fixel Display',system-ui,sans-serif;letter-spacing:-.02em}
-.hint{color:var(--soft);font-size:15px;margin-top:4px}
+.hint{color:var(--dim);font-size:15px;margin-top:10px;line-height:1.35}
 
-/* Вірші */
-figure{margin:56px 0}
-.verse{font-size:clamp(25px,6.6vw,46px);line-height:1.14;letter-spacing:-.015em;max-width:21em;text-wrap:pretty}
-figcaption{margin-top:14px;color:var(--soft)}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:14px 4px 0;font-size:19px}
+.me:empty{display:none}
+.me-line b{font-weight:600}
+.me .text-btn{font-size:17px}
 
-/* Учасники */
-h2{font-size:clamp(30px,8vw,52px);line-height:1.02}
-.people-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px;margin-bottom:18px}
-.sort{display:flex;gap:20px}
-.sort button{min-height:48px;color:var(--soft);border-bottom:2px solid transparent}
-.sort button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-color:var(--ink)}
-.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--soft);margin-bottom:10px}
-.key span{display:flex;align-items:center;gap:8px}
-.key i{width:14px;height:14px;border-radius:2px;background:var(--blue)}
-.key .k-off{background:var(--off)}
-.key .k-pause{background:none;border-bottom:2px solid var(--off);border-radius:0}
-.axis{position:sticky;top:0;z-index:2;background:var(--paper);padding-bottom:6px;border-bottom:1px solid var(--line)}
+figure{margin:12px 0;border-radius:28px;padding:26px 18px 22px;color:var(--night)}
+.v1{background:var(--pink)}.v2{background:var(--sky)}
+.verse{font-size:clamp(35px,9.4vw,72px);line-height:.96;text-wrap:pretty}
+figcaption{margin-top:14px;font-weight:600}
+
+h2{font-size:clamp(52px,14vw,92px);line-height:.88}
+.people-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px;margin-bottom:12px}
+.sort{display:flex;gap:8px}
+.sort button{min-height:44px;padding:0 14px;border-radius:22px;font-size:15px;border:2px solid var(--hole)}
+.sort button[aria-pressed="true"]{background:#fff;color:var(--night);border-color:#fff;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--dim);margin-bottom:6px}
+.key span{display:flex;align-items:center;gap:7px}
+.key i{width:11px;height:11px;border-radius:50%;background:var(--yellow)}
+.key .k-off{background:none;box-shadow:inset 0 0 0 2px var(--hole)}
+.key .k-pause{height:3px;border-radius:2px;background:var(--hole)}
+.axis{position:sticky;top:0;z-index:2;background:var(--panel);padding-bottom:5px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;width:100%;padding:10px 0 12px;align-items:baseline;border-radius:14px}
 .row:active{background:var(--band)}
-.row{display:grid;grid-template-columns:1fr auto auto;gap:5px 14px;width:100%;padding:9px 0 11px;border-bottom:1px solid var(--line);align-items:baseline}
 .row .n{font-weight:600}
-.row .c{color:var(--soft);font-size:15px}
-.row .p{font-weight:600;min-width:3.2ch;text-align:right}
-.strip{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:16px}
-.strip i{margin:0 1px;border-radius:2px;background:var(--off)}
-.strip .y{background:var(--blue)}
-.strip .z{background:none;border-bottom:2px solid var(--off);border-radius:0}
-.row.is-me .n,.row.is-me .p{color:var(--me)}
-.row.is-me .y{background:var(--me)}
-@media(hover:hover){.row:hover .n{text-decoration:underline;text-underline-offset:4px}}
+.row .c{color:var(--dim);font-size:15px}
+.row .p{font-weight:600;min-width:3.2ch;text-align:right;color:var(--c)}
+.strip{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:11px;align-items:center}
+.strip i{height:11px;margin:0 .75px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--hole)}
+.strip .y{background:var(--c);box-shadow:none}
+.strip .z{height:3px;background:var(--hole);box-shadow:none}
+.row.is-me{background:var(--c);color:var(--night);margin:4px -8px;padding:10px 8px 12px;width:calc(100% + 16px)}
+.row.is-me .c,.row.is-me .p{color:inherit}
+.row.is-me .y{background:var(--night)}
+.row.is-me .strip i:not(.y):not(.z){box-shadow:inset 0 0 0 1.5px var(--night)}
+.row.is-me .z{background:var(--night);opacity:.35}
 
-footer{margin-top:56px;padding:20px 0 28px;border-top:2px solid var(--ink);color:var(--soft);font-size:15px}
-footer a{color:var(--ink);text-underline-offset:4px;display:inline-block;padding:10px 0}
+footer{padding:18px 4px 26px;font-size:15px}
+footer a{color:inherit;text-underline-offset:4px;display:inline-block;padding:10px 0}
 
-/* Вікна */
-dialog{color:var(--ink);background:var(--sheet);border:0;width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgba(8,14,40,.62)}
-dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
-@keyframes rise{from{transform:translateY(32px);opacity:0}}
-.d-head{position:sticky;top:0;z-index:1;background:var(--sheet);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0 10px}
-.d-head::before{content:'';position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--off)}
-.d-head .text-btn{flex:none}
-.person-name{font-size:clamp(32px,9.5vw,46px);line-height:1}
-.score{color:var(--blue);font-size:22px;letter-spacing:-.01em}
-.is-self .score{color:var(--me)}
-.facts{margin:14px 0 22px;border-top:1px solid var(--line)}
-.facts div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
-.facts dt{color:var(--soft)}
-.facts dd{font-weight:600;text-align:right}
-.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px 14px}
-.cal h3{font-size:15px;font-weight:400;color:var(--soft);margin-bottom:5px}
+/* Шторки: особиста – у кольорі людини */
+dialog{color:var(--night);background:var(--c,#fff);border:0;width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(16,15,38,.72)}
+dialog[open]{animation:rise .32s cubic-bezier(.2,1.1,.35,1)}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
+.d-head{position:sticky;top:0;z-index:1;background:inherit;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0 6px}
+.d-head::before{content:'';position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--night);opacity:.3}
+dialog>.d-head{background:var(--c,#fff)}
+.person-name{font-size:clamp(54px,16vw,84px);line-height:.86}
+.score{font-size:32px;line-height:1}
+.facts{margin:16px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.facts dt{font-size:15px;line-height:1.25}
+.facts dd{font-weight:600;font-size:20px;line-height:1.25}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cal h3{font-size:15px;font-weight:400;margin-bottom:5px}
 .cal ul{display:flex;gap:4px;list-style:none}
-.cal li{width:32px;height:32px;border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--soft);background:var(--off)}
-.cal .y{background:var(--blue);color:var(--on-blue)}
-.is-self .cal .y{background:var(--me);color:var(--on-blue)}
-.cal .z{background:none;border-bottom:2px solid var(--off);border-radius:0}
-.word{margin-top:28px;font-size:18px;line-height:1.45}
-.word cite{display:block;font-style:normal;font-size:15px;color:var(--soft);margin-top:6px}
+.cal li{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--night)}
+.cal .y{background:var(--night);color:var(--c)}
+.cal .z{box-shadow:none;opacity:.8}
+.word{margin-top:24px;font-size:18px;line-height:1.4}
+.word cite{display:block;font-style:normal;font-size:15px;margin-top:6px}
 .d-foot{margin-top:22px}
-.d-foot button{width:100%;min-height:52px;border:1.5px solid var(--ink);border-radius:10px;font-weight:600;text-align:center}
-.search{width:100%;min-height:52px;padding:0 14px;font-size:17px;background:var(--paper);border:1.5px solid var(--soft);border-radius:10px;margin:4px 0 6px}
-.names button{display:flex;justify-content:space-between;width:100%;min-height:50px;align-items:center;border-bottom:1px solid var(--line)}
-.names button:hover{color:var(--blue)}
-.names .p{color:var(--soft)}
-.names p{padding:18px 0;color:var(--soft)}
+.d-foot button{width:100%;min-height:56px;border-radius:28px;background:var(--night);color:#fff;font-weight:600;text-align:center}
+.search{width:100%;min-height:54px;padding:0 20px;font-size:17px;color:var(--night);background:#fff;border:2.5px solid var(--night);border-radius:27px;margin:8px 0 6px}
+.search::placeholder{color:#5F5E80}
+.names button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;font-weight:600}
+.names i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--night)}
+.names .p{margin-left:auto;font-weight:400}
+.names p{padding:18px 0}
 #find{height:92dvh}
 
 @media(min-width:760px){
-  .wrap{padding:0 32px}
-  h1{font-size:clamp(68px,9.1vw,102px);margin:36px 0 24px -.04em}
+  .wrap{padding:0 28px}
   body{padding-bottom:0}
-  .bar{position:static;border:0;padding:0;margin-bottom:28px}
-  .bar .primary{width:auto}
-  .primary:hover{background:var(--ink);color:var(--paper)}
-  .top{padding-top:14px;padding-bottom:14px}
-  .summary{font-size:19px;margin:18px 0 24px}
-  .chart{margin:36px 0 28px}
+  .top{max-width:1160px;margin:0 auto;padding:14px 32px 0}
+  h1{font-size:min(14vw,170px);line-height:.8;margin:18px 0 22px -.02em}
+  .years{position:static;margin-bottom:16px}
+  .summary{font-size:20px}
+  .bar{position:static;padding:0 4px;margin-bottom:24px}
+  .primary{width:auto;padding:0 28px 3px;box-shadow:none}
+  .panel{padding:28px 30px 30px;border-radius:36px}
   .readout{justify-content:flex-start;gap:20px}
-  .d-head::before{display:none}
-  .d-head{padding:28px 0 12px}
   .cols{height:400px}
   .many .col span{display:block}
   .many .m-tight{visibility:visible}
-  .me-line{flex:0 1 auto}
-  figure{margin:112px 0}
+  figure{margin:20px 0;padding:44px 34px 38px;border-radius:36px}
+  .verse{max-width:17em}
   .row,.axis{display:grid;grid-template-columns:170px 1fr 72px 56px;gap:20px;align-items:center}
   .axis .months{grid-column:2}
-  .row{padding:7px 0}
-  .strip{grid-column:2;grid-row:1;height:22px}
+  .row{padding:8px 0}
+  .strip{grid-column:2;grid-row:1;height:18px}
+  .strip i{height:18px;margin:0 1px}
+  .strip .z{height:3px}
   .row .c{text-align:right}
-  dialog{margin:auto;max-width:580px;border-radius:18px;padding:0 32px 32px}
+  dialog{margin:auto;max-width:580px;border-radius:36px;padding:0 32px 32px}
+  .d-head{padding:28px 0 8px}
+  .d-head::before{display:none}
   #find{height:min(680px,90dvh)}
 }
-@media(max-height:480px){.cols{height:200px}h1{font-size:44px;margin-top:0}.bar{padding-top:6px;padding-bottom:6px}.bar .primary{min-height:44px}}
-@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:350px){.year{font-size:21px;height:42px;padding:0 9px 2px}.years{gap:4px}}
+@media(max-height:480px) and (max-width:1000px){.cols{height:190px}h1{font-size:64px;margin-bottom:8px}.years{position:absolute;margin:0}.primary{width:auto;height:46px;padding:0 26px 3px;font-size:24px;margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="wrap top">
+<header class="top">
   <span>Молодь церкви Світло Євангелії</span>
   <button class="text-btn" id="theme"></button>
 </header>
 
 <main class="wrap">
+  <div class="hero">
   <h1>Графік відвідування</h1>
   <div class="years" id="years" role="group" aria-label="Рік"></div>
   <p class="summary" id="summary"></p>
+  </div>
   <div class="bar" id="bar"></div>
 
-  <section class="chart" id="chart" aria-label="Скільки людей було на кожній зустрічі">
+  <section class="chart panel" id="chart" aria-label="Скільки людей було на кожній зустрічі">
     <p class="readout" id="readout" aria-live="polite"></p>
     <div class="cols" id="cols"></div>
     <div class="months" id="chart-months"></div>
-    <p class="hint">Один прямокутник – одна людина. Проведи по графіку, щоб побачити інші дати.</p>
+    <p class="hint">У кожної людини свій колір. Проведи по графіку, щоб побачити інші дати.</p>
   </section>
   <div class="me" id="me"></div>
 
-  <figure>
+  <figure class="v1">
     <blockquote class="verse">«Не дамо припинитися нашим зустрічам, як то дехто намагається. Навпаки, підтримуймо одне одного дедалі дужче. Адже ми бачимо, як наближається День.»</blockquote>
     <figcaption>До Євреїв 10:25</figcaption>
   </figure>
 
-  <section>
+  <section class="panel">
     <div class="people-head">
       <h2>Учасники</h2>
       <div class="sort" id="sort" role="group" aria-label="Сортування">
@@ -249,7 +248,7 @@ dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
     <div id="people"></div>
   </section>
 
-  <figure>
+  <figure class="v2">
     <blockquote class="verse">«Погляньте, як чудово і приємно, коли брати живуть у злагоді і мирі!»</blockquote>
     <figcaption>Псалми 133:1</figcaption>
   </figure>
@@ -358,19 +357,25 @@ function plural(n,one,few,many){
 }
 const same=(a,b)=>!!a&&!!b&&a.trim()===b.trim();
 
+const hue=name=>{
+  const all=[...new Set(Object.values(DATA).flatMap(d=>d.people.map(p=>p.name.trim())))].sort((a,b)=>a.localeCompare(b,'uk'));
+  return 'c'+all.indexOf(name.trim())%6;
+};
+
 function compute(){
   const {dates,people}=DATA[year];
   const stats=people.map(p=>{
     const act=p.vals.filter(v=>v!==null), was=act.filter(v=>v===1).length;
     let miss=0; for(let i=act.length-1;i>=0&&act[i]===0;i--) miss++;
     let best=0,run=0; act.forEach(v=>{run=v?run+1:0;best=Math.max(best,run)});
-    return {...p,total:act.length,was,rate:act.length?was/act.length:null,miss,best};
+    return {...p,hue:hue(p.name),total:act.length,was,rate:act.length?was/act.length:null,miss,best};
   });
   const meets=dates.map((date,i)=>{
     const act=people.filter(p=>p.vals[i]!==null);
     return {date,total:act.length,was:act.filter(p=>p.vals[i]===1).length};
   });
   const active=stats.filter(p=>p.total);
+  stats.forEach((p,i)=>p.i=i);
   return {dates,stats,meets,active,avg:active.reduce((s,p)=>s+p.rate,0)/(active.length||1)};
 }
 
@@ -394,18 +399,25 @@ function render(){
   $('summary').innerHTML=`<b>${n}</b> ${plural(n,'зустріч','зустрічі','зустрічей')} у ${year} році, <b>${s.active.length}</b> ${plural(s.active.length,'учасник','учасники','учасників')}, середня присутність <b>${pct(s.avg)}</b>.`;
 
   $('me').innerHTML=my
-    ?`<p class="me-line"><b>${esc(my.name)}</b>, ти на графіку червоним${my.total?`: ${my.was}&nbsp;з&nbsp;${my.total} ${plural(my.total,'зустрічі','зустрічей','зустрічей')}`:''}.</p>
+    ?`<p class="me-line"><b>${esc(my.name)}</b>, ось ти на графіку${my.total?`: ${my.was}&nbsp;з&nbsp;${my.total} ${plural(my.total,'зустрічі','зустрічей','зустрічей')}`:''}.</p>
       <button class="text-btn" id="clear">Скинути вибір</button>`:'';
   $('bar').innerHTML=my
     ?`<button class="primary" data-open="${esc(my.name)}">Моя статистика</button>`
-    :`<button class="primary" id="open-find">Знайди себе у списку</button>`;
+    :`<button class="primary" id="open-find">Знайди себе</button>`;
 
   document.body.classList.toggle('many',n>14);
   document.body.classList.toggle('few',n<=14);
+  document.body.classList.toggle('has-me',!!my);
+  // Знизу ти, далі ті, хто буває найчастіше
+  const crowd=[...s.stats].sort((a,b)=>(b===my)-(a===my)||(b.rate??-1)-(a.rate??-1));
   $('cols').innerHTML=s.meets.map((m,i)=>{
-    const v=my?my.vals[i]:null;
-    const mine=v===1?'<i class="mine"></i>':v===0?'<i class="missed"></i>':'';
-    return `<button class="col" data-i="${i}" aria-pressed="${i===picked}" aria-label="${long(m.date)}: ${m.was} з ${m.total}">${mine}${'<i></i>'.repeat(m.was-(v===1?1:0))}<span>${m.was}</span></button>`;
+    let y=0;
+    const units=crowd.map(p=>{
+      const v=p.vals[i], mine=p===my;
+      if(v!==1&&!(mine&&v===0)) return '';
+      return `<i class="${p.hue}${mine?(v?' mine':' missed'):''}" style="--y:${y++}"></i>`;
+    }).join('');
+    return `<button class="col" data-i="${i}" style="--x:${i}" aria-pressed="${i===picked}" aria-label="${long(m.date)}: ${m.was} з ${m.total}">${units}<span>${m.was}</span></button>`;
   }).join('');
   sizeUnits(s);
   months($('chart-months'),s.dates);
@@ -416,7 +428,7 @@ function render(){
     :(b.rate??-1)-(a.rate??-1)||a.name.localeCompare(b.name,'uk'));
   document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sortBy));
   months($('axis-months'),s.dates);
-  $('people').innerHTML=list.map(p=>`<button class="row${same(p.name,me)?' is-me':''}" data-open="${esc(p.name)}">
+  $('people').innerHTML=list.map(p=>`<button class="row ${p.hue}${same(p.name,me)?' is-me':''}" data-open="${esc(p.name)}">
     <span class="n">${esc(p.name)}</span>
     <span class="c">${p.total?`${p.was} з ${p.total}`:'пауза'}</span>
     <span class="p">${p.total?pct(p.rate):'–'}</span>
@@ -431,7 +443,7 @@ function render(){
 
 function sizeUnits(s){
   const c=$('cols'), max=Math.max(...s.meets.map(m=>m.was))+1;
-  c.style.setProperty('--u',((c.clientHeight-28)/max-1.5).toFixed(2)+'px');
+  c.style.setProperty('--u',((c.clientHeight-28)/(max+(me?1.4:0))-2).toFixed(2)+'px');
 }
 function readout(s){
   const m=s.meets[picked];
@@ -487,7 +499,7 @@ function openPerson(name){
   const q=QUOTES[([...name].reduce((a,c)=>a+c.charCodeAt(0),0)+clicks[name])%QUOTES.length];
 
   $('p-name').textContent=p.name;
-  $('person').classList.toggle('is-self',self);
+  $('person').className=p.hue+(self?' is-self':'');
   $('p-body').innerHTML=`
     <p class="score">${p.total?`${p.was} з ${p.total} ${plural(p.total,'зустрічі','зустрічей','зустрічей')}`:'Тимчасова пауза'}</p>
     <dl class="facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
@@ -508,7 +520,7 @@ function names(q=''){
   const list=compute().stats.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase()))
     .sort((a,b)=>a.name.localeCompare(b.name,'uk'));
   $('names').innerHTML=list.length
-    ?list.map(p=>`<button data-self="${esc(p.name)}"><span>${esc(p.name)}</span><span class="p">${p.total?pct(p.rate):'–'}</span></button>`).join('')
+    ?list.map(p=>`<button class="${p.hue}" data-self="${esc(p.name)}"><i></i><span>${esc(p.name)}</span><span class="p">${p.total?pct(p.rate):'–'}</span></button>`).join('')
     :'<p>Такого імені немає у списку. Спробуй написати його інакше.</p>';
 }
 
@@ -548,14 +560,19 @@ document.querySelectorAll('dialog').forEach(d=>{
 try{history.scrollRestoration='manual'}catch(e){}
 addEventListener('popstate',()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
 
+function play(cls){
+  const c=$('chart'); c.classList.remove('enter','jump'); void c.offsetWidth; c.classList.add(cls);
+  clearTimeout(play.t); play.t=setTimeout(()=>c.classList.remove(cls),1800);
+}
+
 // ── Події ──
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.y){year=b.dataset.y;picked=null;render();document.querySelector(`[data-y="${year}"]`).focus({preventScroll:true});}
+  if(b.dataset.y){year=b.dataset.y;picked=null;render();play('enter');document.querySelector(`[data-y="${year}"]`).focus({preventScroll:true});}
   else if(b.dataset.s){sortBy=b.dataset.s;render();}
   else if(b.dataset.i) pick(+b.dataset.i);
   else if(b.dataset.self){
-    b.closest('dialog').close(); setMe(b.dataset.self);
+    b.closest('dialog').close(); setMe(b.dataset.self); play('jump');
     scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   }
   else if(b.dataset.open) openPerson(b.dataset.open);
@@ -571,11 +588,12 @@ addEventListener('resize',()=>sizeUnits(compute()));
 function themeLabel(){
   const dark=document.documentElement.dataset.theme==='dark';
   $('theme').textContent=dark?'Світла тема':'Темна тема';
-  document.querySelector('meta[name="theme-color"]').content=dark?'#0E1738':'#F4F6FA';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#100F26':'#FFD426';
 }
 
 themeLabel();
 render();
+play('enter');
 loadSheets();
 </script>
 </body>
