@@ -52,7 +52,7 @@ try{const t=localStorage.getItem('attendance_theme2');if(t)document.documentElem
 }
 html{-webkit-text-size-adjust:100%;color-scheme:dark}
 [data-theme="light"]{color-scheme:light}
-body{font:400 17px/1.45 'Fixel Text',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding-bottom:calc(104px + env(safe-area-inset-bottom));overflow-x:clip}
+body{font:400 17px/1.45 'Fixel Text',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding-bottom:calc(56px + env(safe-area-inset-bottom));overflow-x:clip}
 body.locked{overflow:hidden}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
@@ -107,7 +107,6 @@ h1{font-size:min(9.7vw,66px);line-height:1.04;margin:14px 0 20px}
 .key span{display:flex;align-items:center;gap:8px}
 .key i{width:14px;height:14px;border-radius:3px;background:var(--on)}
 .key .k0{background:var(--off)}.key .k-{height:3px;border-radius:2px;background:var(--off)}.key .km{background:var(--me)}
-.hint{color:var(--soft);font-size:15px;margin-top:10px}
 
 /* Розділи */
 .block{margin-top:72px}
@@ -184,17 +183,6 @@ figcaption{margin-top:14px;color:var(--soft)}
 .is-me .n,.is-me .p{color:var(--me-text)}
 .is-me .y{background:var(--me)}
 .empty{padding:22px 0;color:var(--soft)}
-footer{margin-top:72px;padding:20px 0;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
-footer a{color:var(--ink);text-underline-offset:5px;display:inline-block;padding:11px 0}
-
-/* Навігація внизу */
-.tabs{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:min(calc(100% - 36px),420px);transform:translateX(-50%);background:var(--raised);box-shadow:0 14px 34px -8px rgba(3,9,26,.75);border-radius:20px;padding:6px}
-[data-theme="light"] .tabs{background:#0F2458;--soft:#B9C6E8;box-shadow:0 14px 34px -12px rgba(10,23,51,.55)}
-.tabs::before{inset:6px auto 6px 6px;width:calc((100% - 12px)/3);border-radius:15px;background:var(--ink)}
-[data-theme="light"] .tabs::before{background:#fff}
-.tabs button{min-height:50px}
-.tabs button[aria-current="true"]{color:var(--bg);font-weight:600}
-[data-theme="light"] .tabs button[aria-current="true"]{color:#0F2458}
 
 /* Шторки */
 dialog{color:var(--ink);background:var(--surface);border:0;width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;padding:0 18px calc(26px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}
@@ -246,7 +234,11 @@ dialog .btn{margin-top:0}
     <div class="readout" aria-live="polite"><div class="big" id="big"></div><div id="read"></div></div>
     <div class="scroller" id="scroller"><div class="track" id="cols"></div></div>
     <div class="key" id="key"></div>
-    <p class="hint" id="hint"></p>
+  </section>
+
+  <section class="block" id="ya" aria-labelledby="h-y">
+    <h2 id="h-y"></h2>
+    <div id="mine"></div>
   </section>
 
   <section class="block" aria-labelledby="h-m">
@@ -263,14 +255,8 @@ dialog .btn{margin-top:0}
     <figcaption>До Євреїв 10:25</figcaption>
   </figure>
 
-  <section class="block" id="ya" aria-labelledby="h-y">
-    <h2 id="h-y"></h2>
-    <div id="mine"></div>
-  </section>
-
   <section class="block" id="liudy" aria-labelledby="h-l">
     <h2 id="h-l">Люди</h2>
-    <p class="lead">Натисни на ім'я, щоб побачити статистику людини.</p>
     <div class="tools">
       <input class="search" id="filter" type="search" placeholder="Знайти за іменем" aria-label="Знайти людину за іменем" autocomplete="off">
       <div class="seg" id="sort" role="group" aria-label="Порядок у списку">
@@ -288,15 +274,7 @@ dialog .btn{margin-top:0}
     <figcaption>Псалми 133:1</figcaption>
   </figure>
 
-  <footer>
-    <p id="source"></p>
-    <a href="https://docs.google.com/spreadsheets/d/1lCetN_Jy2eOkXbccyPW6TfTGtmdbD2ac1ekHo9KfPGQ/edit" target="_blank" rel="noopener">Відкрити таблицю Google Sheets</a>
-  </footer>
 </main>
-
-<nav class="seg tabs" id="tabs" aria-label="Розділи сторінки" style="--n:3;--k:0">
-  <button data-go="grafik">Графік</button><button data-go="ya">Я</button><button data-go="liudy">Люди</button>
-</nav>
 
 <dialog id="person" aria-labelledby="p-name">
   <div class="d-head"><h2 id="p-name" tabindex="-1" autofocus></h2><button class="link" data-close>Закрити</button></div>
@@ -367,7 +345,7 @@ async function loadSheets(){
     }));
     let fresh=false;
     sheets.forEach(s=>{ if(s.dates.length){DATA[s.dates[0].slice(0,4)]=s;fresh=true;} });
-    if(fresh){live=true;picked=null;render();}
+    if(fresh){picked=null;render();}
   }catch(e){ console.info('Показано збережені дані:',e.message); }
 }
 
@@ -377,7 +355,7 @@ const store={
   get(k){try{return localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
 };
-let year=Object.keys(DATA).sort().pop(), sortBy='rate', picked=null, month=null, live=false;
+let year=Object.keys(DATA).sort().pop(), sortBy='rate', picked=null, month=null;
 let me=store.get('attendance_myname');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const smooth=()=>calm.matches?'auto':'smooth';
@@ -458,11 +436,8 @@ function render(){
   size(s);
   $('key').innerHTML=`<span><i></i>Прийшли</span><span><i class="k0"></i>Не було</span>${my?'<span><i class="km"></i>Ти</span>':''}`;
   const sc=$('scroller');
-  $('hint').textContent=(sc.scrollWidth>sc.clientWidth+2?'Гортай убік, щоб побачити попередні зустрічі. ':'')+'Торкнися зустрічі, щоб дізнатися більше.';
   if(fresh) sc.scrollLeft=sc.scrollWidth;
   readout(s); plot(); mine(s,my); people(s);
-
-  $('source').textContent=(live?'Дані з таблиці.':'Показано збережену копію таблиці.')+` Остання зустріч: ${long(s.dates[n-1])} ${year}.`;
 }
 function seg(id,k,n){
   const e=$(id); e.style.setProperty('--k',k); e.style.setProperty('--n',n);
@@ -534,7 +509,7 @@ function plot(){
   };
   plot.read=read; read();
   const best=cur.reduce((a,v,i)=>v!==null&&(a<0||v>cur[a])?i:a,-1);
-  $('month-lead').innerHTML=`Яка частина молоді приходить. Найлюднішим у ${year} році був <b>${MON[best]}</b>: ${pct(cur[best])}. Торкнися місяця, щоб порівняти роки.`;
+  $('month-lead').innerHTML=`Найлюднішим у ${year} році був <b>${MON[best]}</b>: ${pct(cur[best])}.`;
 }
 
 // ── Статистика людини ──
@@ -561,7 +536,7 @@ function mine(s,my){
   $('h-y').textContent=my?my.name.trim():'Твій рік';
   $('mine').innerHTML=my
     ?`<div class="card"><div class="person wide is-self">${personHTML(s,my)}</div></div><div class="acts"><button class="link" data-find>Обрати інше ім'я</button><button class="link" id="clear">Прибрати мене</button></div>`
-    :`<p class="lead">Обери своє ім'я. Тут з'явиться твоя статистика, а на графіку засвітяться твої вікна.</p><p style="margin-top:20px"><button class="btn fit" data-find>${me?`Обрати ім'я зі списку ${year} року`:"Обрати своє ім'я"}</button></p>`;
+    :`<p class="lead">Обери своє ім'я, і на графіку засвітяться твої вікна.</p><p style="margin-top:20px"><button class="btn fit" data-find>${me?`Обрати ім'я зі списку ${year} року`:"Обрати своє ім'я"}</button></p>`;
 }
 function openPerson(name){
   const s=compute(), p=s.stats.find(x=>x.name===name); if(!p) return;
@@ -620,23 +595,8 @@ function play(cls){
 }
 
 
-// ── Перехід до розділу й позначка, де ти зараз ──
-let going=0;
-function go(id){
-  tab(id); going=Date.now()+(calm.matches?0:900);
-  id==='grafik'?scrollTo({top:0,behavior:smooth()}):$(id).scrollIntoView({behavior:smooth(),block:'start'});
-}
-const TABS=['grafik','ya','liudy'];
-function tab(id){
-  $('tabs').style.setProperty('--k',TABS.indexOf(id));
-  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));
-}
-function spy(){
-  if(Date.now()<going) return;
-  tab(TABS.filter(id=>$(id).getBoundingClientRect().top<innerHeight*.3).pop()||'grafik');
-}
-addEventListener('scroll',spy,{passive:true});
-addEventListener('scrollend',()=>{going=0;spy();});
+// ── Плавний перехід до розділу ──
+const go=id=>$(id).scrollIntoView({behavior:smooth(),block:'start'});
 
 // ── Анімація: коли блок з'являється або щось обрано ──
 function play(el,cls,ms){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);clearTimeout(el['t'+cls]);el['t'+cls]=setTimeout(()=>el.classList.remove(cls),ms);}
@@ -645,8 +605,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play($('plot'),'draw',1
 // ── Події ──
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
-  if(d.go) go(d.go);
-  else if(d.y){if(d.y!==year){year=d.y;picked=month=null;render();play($('cols'),'lit',2600);play($('plot'),'draw',1500);}}
+  if(d.y){if(d.y!==year){year=d.y;picked=month=null;render();play($('cols'),'lit',2600);play($('plot'),'draw',1500);}}
   else if(d.s){sortBy=d.s;seg('sort',d.s==='rate'?0:1,2);people(compute());}
   else if(d.i) pick(+d.i);
   else if(d.mon){month=+d.mon;plot.read();}
@@ -671,7 +630,7 @@ function themeLabel(){
   $('theme').textContent=light?'Темна тема':'Світла тема';
   document.querySelector('meta[name="theme-color"]').content=light?'#EDF1FA':'#0A1733';
 }
-themeLabel(); render(); spy(); play($('cols'),'lit',2600);
+themeLabel(); render(); play($('cols'),'lit',2600);
 document.fonts?.ready.then(plot);
 loadSheets();
 </script>
