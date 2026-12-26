@@ -82,6 +82,7 @@ h1{font-size:min(9.7vw,66px);line-height:1.04;margin:14px 0 20px}
 .readout p{line-height:1.35}
 .readout .d{font-weight:600;font-size:19px}
 .readout .s{color:var(--soft)}
+.readout .you{color:var(--me-text);font-weight:600}
 
 /* Вікна */
 .scroller{margin:0 -18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 18px;scrollbar-width:none}
@@ -92,7 +93,9 @@ h1{font-size:min(9.7vw,66px);line-height:1.04;margin:14px 0 20px}
 .house i{height:var(--w);border-radius:3px;background:var(--off)}
 .house .y{background:var(--on);transition:background .25s}
 .col[aria-pressed="true"] .y{background:var(--bright)}
-.house .mine,.house .missed{grid-column:1/-1;height:calc(var(--w)*1.35)}
+.house .mine,.house .missed{grid-column:1/-1;height:max(20px,calc(var(--w)*1.35));display:grid;place-items:center;font-style:normal}
+.house b{transform:rotate(180deg);direction:ltr;font-weight:600;font-size:14px;line-height:1;color:var(--on-me);padding-bottom:2px}
+.house .missed b{color:var(--me-text)}
 .house .mine{background:var(--me)!important}
 .house .missed{background:none;box-shadow:inset 0 0 0 2px var(--me)}
 .col .lab{display:block;text-align:center;font-size:14px;line-height:1.25;color:var(--soft);padding:9px 0 8px}
@@ -103,10 +106,6 @@ h1{font-size:min(9.7vw,66px);line-height:1.04;margin:14px 0 20px}
 .mine-in .house .mine,.mine-in .house .missed{animation:mine .6s var(--ease) backwards;animation-delay:calc(var(--x)*35ms)}
 @keyframes lit{from{background:var(--off)}}
 @keyframes mine{from{transform:scaleX(0)}}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--soft);margin-top:16px}
-.key span{display:flex;align-items:center;gap:8px}
-.key i{width:14px;height:14px;border-radius:3px;background:var(--on)}
-.key .k0{background:var(--off)}.key .k-{height:3px;border-radius:2px;background:var(--off)}.key .km{background:var(--me)}
 
 /* Розділи */
 .block{margin-top:72px}
@@ -233,7 +232,6 @@ dialog .btn{margin-top:0}
     </div>
     <div class="readout" aria-live="polite"><div class="big" id="big"></div><div id="read"></div></div>
     <div class="scroller" id="scroller"><div class="track" id="cols"></div></div>
-    <div class="key" id="key"></div>
   </section>
 
   <section class="block" id="ya" aria-labelledby="h-y">
@@ -262,9 +260,6 @@ dialog .btn{margin-top:0}
       <div class="seg" id="sort" role="group" aria-label="Порядок у списку">
         <button data-s="rate">Хто частіше</button><button data-s="name">За абеткою</button>
       </div>
-    </div>
-    <div class="key">
-      <span><i></i>Присутній</span><span><i class="k0"></i>Відсутній</span><span><i class="k-"></i>Тимчасова пауза</span>
     </div>
     <div id="people"></div>
   </section>
@@ -427,14 +422,13 @@ function render(){
   seg('sort',sortBy==='rate'?0:1,2);
 
   $('cols').innerHTML=s.meets.map((m,i)=>{
-    const v=my?my.vals[i]:null, own=v===1?'<i class="mine"></i>':v===0?'<i class="missed"></i>':'';
+    const v=my?my.vals[i]:null, own=v===1?'<i class="mine"><b>ти</b></i>':v===0?'<i class="missed"><b>ти</b></i>':'';
     const lit=m.was-(v===1?1:0), dark=m.total-m.was-(v===0?1:0);
     let y=0; const cells=Array.from({length:lit},()=>`<i class="y" style="--y:${y++}"></i>`).join('')+'<i></i>'.repeat(dark);
     const first=!i||mi(m.date)!==mi(s.dates[i-1]);
     return `<button class="col" data-i="${i}" style="--x:${n-1-i}" aria-pressed="${i===picked}" aria-label="${long(m.date)}: було ${m.was} з ${m.total}${v===1?', ти був серед них':v===0?', тебе не було':''}"><span class="house">${own}${cells}</span><span class="lab">${day(m.date)}<b>${first?MON_S[mi(m.date)]:'&nbsp;'}</b></span></button>`;
   }).join('');
   size(s);
-  $('key').innerHTML=`<span><i></i>Прийшли</span><span><i class="k0"></i>Не було</span>${my?'<span><i class="km"></i>Ти</span>':''}`;
   const sc=$('scroller');
   if(fresh) sc.scrollLeft=sc.scrollWidth;
   readout(s); plot(); mine(s,my); people(s);
@@ -461,9 +455,10 @@ function count(to){
   })(t0);
 }
 function readout(s){
-  const m=s.meets[picked], b=s.meets[picked-1]; if(!m) return;
+  const m=s.meets[picked]; if(!m) return;
+  const v=s.stats.find(p=>same(p.name,me))?.vals[picked];
   count(m.was);
-  $('read').innerHTML=`<p class="d">${long(m.date)}</p><p class="s">${plural(m.was,'людина','людини','людей')} з ${m.total}, це ${pct(m.was/m.total)}</p>${b?`<p class="s">попереднього разу було ${b.was}</p>`:''}`;
+  $('read').innerHTML=`<p class="d">${long(m.date)}</p><p class="s">${plural(m.was,'людина','людини','людей')} з ${m.total}, це ${pct(m.was/m.total)}</p>${v===1?'<p class="you">і ти серед них</p>':v===0?'<p class="you">тебе цього разу не було</p>':''}`;
 }
 function pick(i){
   picked=i;
@@ -536,7 +531,7 @@ function mine(s,my){
   $('h-y').textContent=my?my.name.trim():'Твій рік';
   $('mine').innerHTML=my
     ?`<div class="card"><div class="person wide is-self">${personHTML(s,my)}</div></div><div class="acts"><button class="link" data-find>Обрати інше ім'я</button><button class="link" id="clear">Прибрати мене</button></div>`
-    :`<p class="lead">Обери своє ім'я, і на графіку засвітяться твої вікна.</p><p style="margin-top:20px"><button class="btn fit" data-find>${me?`Обрати ім'я зі списку ${year} року`:"Обрати своє ім'я"}</button></p>`;
+    :`<p class="lead">Обери своє ім'я, і побачиш себе на графіку.</p><p style="margin-top:20px"><button class="btn fit" data-find>${me?`Обрати ім'я зі списку ${year} року`:"Обрати своє ім'я"}</button></p>`;
 }
 function openPerson(name){
   const s=compute(), p=s.stats.find(x=>x.name===name); if(!p) return;
