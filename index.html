@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="light">
+<html lang="uk" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Графік відвідування – молодь церкви Світло Євангелії</title>
 <meta name="description" content="Графік відвідування молоді церкви Світло Євангелії. Знайди себе у списку та переглянь особисту статистику.">
-<meta name="theme-color" content="#430D1C">
+<meta name="theme-color" content="#0A1733">
 
 <!-- Open Graph (Telegram, Viber, WhatsApp, Facebook) -->
 <meta property="og:type" content="website">
@@ -21,249 +21,265 @@
 <meta name="twitter:description" content="Молодь церкви Світло Євангелії. Знайди себе у списку">
 <meta name="twitter:image" content="https://antoneva-lab.github.io/attendance-dashboard/og-image.png">
 
-<link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-try{const t=localStorage.getItem('attendance_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+try{const t=localStorage.getItem('attendance_theme2');if(t)document.documentElement.dataset.theme=t}catch(e){}
 </script>
 <style>
-@font-face{font-family:'Sofia XC';src:url('fonts/sofia-sans-extra-condensed-cyrillic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
-@font-face{font-family:'Sofia XC';src:url('fonts/sofia-sans-extra-condensed-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0-2FF,U+2000-206F}
+@font-face{font-family:'Unbounded';src:url('fonts/unbounded-cyrillic-500-normal.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:'Unbounded';src:url('fonts/unbounded-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0-2FF,U+2000-206F}
 @font-face{font-family:'Fixel Text';src:url('fonts/FixelText-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Fixel Text';src:url('fonts/FixelText-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
-
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  /* сцена з графіком */
-  --stage:#430D1C;       /* бургунді */
-  --stage-ink:#EFE6DA;   /* бежевий */
-  --stage-soft:#C9A3A2;
-  --stage-line:#6F3141;
-  --stage-quiet:#86495A;
-  --stage-me:#9DB0FF;    /* синій "ти", висвітлений для темного тла */
-  /* решта сторінки */
-  --page:#EAE3D8;
-  --ink:#35101A;
-  --soft:#7A5A5D;
-  --line:#D2C6B8;
-  --unit:#651B2F;
-  --me:#2A41C8;          /* королівський синій */
-  --on-me:#F6F1E9;
+  --bg:#0A1733;        /* глибокий navy */
+  --surface:#12234B;
+  --raised:#1C3163;
+  --ink:#F3F6FF;
+  --soft:#A9B8DD;
+  --line:#263C70;
+  --off:#263E77;       /* темне вікно */
+  --on:#7F9DE2;        /* вікно світиться */
+  --bright:#F3F6FF;    /* вікна вибраної зустрічі */
+  --me:#FFC46B;        /* твоє вікно */
+  --me-text:#FFC46B;
+  --on-me:#0A1733;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
-[data-theme="dark"]{
-  --page:#1D070D;--ink:#EFE6DA;--soft:#B99596;--line:#472029;--unit:#C98C95;--me:#9DB0FF;--on-me:#1D070D;
+[data-theme="light"]{
+  --bg:#EDF1FA;--surface:#FFFFFF;--raised:#DFE7F7;--ink:#0A1733;--soft:#4E5E88;--line:#CFD9EE;
+  --off:#D3DDF1;--on:#6F8BCB;--bright:#0F2458;--me:#F2A02E;--me-text:#8F4E00;
 }
-
-html{-webkit-text-size-adjust:100%}
-body{font:400 17px/1.45 'Fixel Text',system-ui,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+[data-theme="light"]{color-scheme:light}
+body{font:400 17px/1.45 'Fixel Text',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding-bottom:calc(104px + env(safe-area-inset-bottom));overflow-x:clip}
 body.locked{overflow:hidden}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
-:focus-visible:not(h2){outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+:focus-visible:not(h2){outline:3px solid var(--me);outline-offset:3px;border-radius:8px}
 h2:focus{outline:0}
-h1,h2,.verse,.year,.score,.readout b{font-family:'Sofia XC','Arial Narrow',sans-serif;font-weight:700;letter-spacing:-.008em}
-.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
-.text-btn{min-height:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+h1,h2,.verse,.big,.ring b{font-family:'Unbounded',system-ui,sans-serif;font-weight:500;letter-spacing:-.045em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{scroll-margin-top:20px}
+.link{min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;white-space:nowrap}
+.link:hover{color:var(--ink)}
+.btn{display:block;width:100%;min-height:56px;padding:0 24px;border-radius:16px;background:var(--me);color:var(--on-me);font-weight:600;text-align:center;transition:transform .15s}
+.btn:active{transform:scale(.98)}
 
-/* Сцена */
-.stage{background:var(--stage);color:var(--stage-ink);border-radius:0 0 32px 32px;padding-bottom:26px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px;color:var(--stage-soft);padding-top:calc(4px + env(safe-area-inset-top))}
-.hero{position:relative}
-h1{font-size:min(22.4vw,112px);line-height:.83;margin:8px 0 18px -.02em}
-.years{position:absolute;right:0;top:-.4vw;display:flex;gap:16px}
-.year{font-size:29px;line-height:1;min-height:44px;color:var(--stage-soft)}
-.year[aria-pressed="true"]{color:var(--stage-ink);box-shadow:inset 0 -2px 0 var(--stage-ink)}
-.summary{line-height:1.4;color:var(--stage-soft);margin-bottom:22px}
-.summary b{font-weight:400;color:var(--stage-ink)}
+/* Верх */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px;color:var(--soft);padding-top:calc(6px + env(safe-area-inset-top))}
+h1{font-size:min(9.7vw,66px);line-height:1.04;margin:14px 0 20px}
 
-.bar{position:fixed;inset:auto 0 0;z-index:5;padding:0 18px calc(14px + env(safe-area-inset-bottom));pointer-events:none}
-.primary{pointer-events:auto;display:block;width:100%;height:56px;border-radius:28px;background:#2A41C8;color:#F6F1E9;font-weight:600;text-align:center;box-shadow:0 10px 28px -8px rgba(29,7,13,.6);transition:background .2s}
-.primary:active{background:#1F32A3}
+/* Перемикачі */
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border-radius:14px;padding:4px}
+.seg::before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));border-radius:11px;background:var(--raised);transform:translateX(calc(var(--k)*100%));transition:transform .35s var(--ease)}
+.seg button{position:relative;min-height:44px;padding:0 14px;text-align:center;color:var(--soft);transition:color .2s}
+.seg button[aria-pressed="true"]{color:var(--ink);font-weight:600}
 
-.readout{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
-.readout b{font-size:36px;line-height:1}
-.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(36px,1fr);height:clamp(210px,35svh,340px)}
-.scroller{margin:0 -18px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* Зведення про вибрану зустріч */
+.readout{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;margin:22px 0 14px;min-height:78px}
+.big{font-size:62px;line-height:1;letter-spacing:-.07em;min-width:1.35em}
+.readout p{line-height:1.35}
+.readout .d{font-weight:600;font-size:19px}
+.readout .s{color:var(--soft)}
+
+/* Вікна */
+.scroller{margin:0 -18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 18px;scrollbar-width:none}
 .scroller::-webkit-scrollbar{display:none}
-.track{width:max-content;min-width:100%;padding:0 18px}
-.days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(36px,1fr);padding-top:7px;font-size:13px;line-height:1.25;color:var(--stage-soft);text-align:center}
-.days b{display:block;font-weight:400;color:var(--stage-ink)}
-.col{display:flex;flex-direction:column-reverse;gap:2px;height:100%;padding:0 3px;min-width:0;opacity:.62;transition:opacity .2s}
-.col[aria-pressed="true"]{opacity:1}
-.col i{display:block;flex:0 0 var(--u);background:var(--stage-ink);border-radius:2px}
-.col span{font-size:13px;line-height:1;text-align:center;padding-bottom:4px}
-/* Вибрано себе: решта стишується, твій ряд унизу */
-.has-me .col{opacity:1}
-.has-me .col i{background:var(--stage-quiet)}
-.has-me .col[aria-pressed="true"] i{background:var(--stage-soft)}
-.col i.mine,.col i.missed{flex-basis:calc(var(--u)*2.4)}
-.has-me .col i.mine{background:var(--stage-me)}
-.has-me .col i.missed{background:none;box-shadow:inset 0 0 0 1.5px var(--stage-me)}
-.enter .col i{animation:grow .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--x)*14ms + var(--y)*9ms)}
-.jump .col i.mine,.jump .col i.missed{animation:light .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--x)*26ms)}
-@keyframes grow{from{opacity:0;transform:translateY(10px)}}
-@keyframes light{from{opacity:0;transform:scaleX(.1)}}
-.months{display:grid;font-size:12px;letter-spacing:-.01em;color:var(--stage-soft);padding-top:7px;line-height:1.3}
-.months span{white-space:nowrap;padding-left:2px;min-width:0}
-.many .m-tight{visibility:hidden}
-.months .m-last{justify-self:end;padding:0}
-.hint{color:var(--stage-soft);font-size:15px;margin-top:14px;line-height:1.4}
-.me{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:12px}
-.me:empty{display:none}
-.me-line b{font-weight:600;color:var(--stage-me)}
-.me .text-btn{color:var(--stage-soft)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(50px,1fr);width:max-content;min-width:100%;padding:0 14px}
+.col{scroll-snap-align:end;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4px;border-radius:12px;position:relative}
+.house{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;transform:rotate(180deg);direction:rtl}
+.house i{height:var(--w);border-radius:3px;background:var(--off)}
+.house .y{background:var(--on);transition:background .25s}
+.col[aria-pressed="true"] .y{background:var(--bright)}
+.house .mine,.house .missed{grid-column:1/-1;height:calc(var(--w)*1.35)}
+.house .mine{background:var(--me)!important}
+.house .missed{background:none;box-shadow:inset 0 0 0 2px var(--me)}
+.col .lab{display:block;text-align:center;font-size:14px;line-height:1.25;color:var(--soft);padding:9px 0 8px}
+.col .lab b{display:block;font-weight:400;font-size:13px}
+.col[aria-pressed="true"] .lab{color:var(--ink);font-weight:600}
+.col[aria-pressed="true"]::after{content:'';position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:2px;background:var(--bright)}
+.lit .house .y{animation:lit .4s ease-out backwards;animation-delay:calc(var(--x)*45ms + var(--y)*16ms)}
+.mine-in .house .mine,.mine-in .house .missed{animation:mine .6s var(--ease) backwards;animation-delay:calc(var(--x)*35ms)}
+@keyframes lit{from{background:var(--off)}}
+@keyframes mine{from{transform:scaleX(0)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--soft);margin-top:16px}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:14px;height:14px;border-radius:3px;background:var(--on)}
+.key .k0{background:var(--off)}.key .k-{height:3px;border-radius:2px;background:var(--off)}.key .km{background:var(--me)}
+.hint{color:var(--soft);font-size:15px;margin-top:10px}
+
+/* Розділи */
+.block{margin-top:72px}
+h2{font-size:min(7.6vw,42px);line-height:1.1}
+.lead{color:var(--soft);margin-top:10px;max-width:34em}
+.lead b{color:var(--ink);font-weight:600}
+.card{background:var(--surface);border-radius:24px;padding:20px 18px;margin-top:20px}
+
+/* По місяцях */
+.plot{position:relative;margin-top:16px}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot text{paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round;font:400 13px 'Fixel Text',sans-serif;fill:var(--soft)}
+.plot .sel{fill:var(--ink);font-weight:600}
+.plot path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.plot .prev{stroke:var(--on);stroke-width:2;opacity:.75}
+.plot .cur{stroke:var(--bright);stroke-width:3.5}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot .rule{stroke:var(--soft);stroke-width:1;transition:transform .3s var(--ease)}
+.draw path.cur,.draw path.prev{stroke-dasharray:1;animation:draw 1.3s var(--ease) backwards}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hits{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr)}
+.mread{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;min-height:28px}
+.mread b{flex:1 0 100%;font-weight:600;font-size:19px;text-transform:capitalize}
+.mread span{display:flex;align-items:center;gap:8px}
+.mread i{width:16px;height:3.5px;border-radius:2px;background:var(--bright)}
+.mread .p i{background:var(--on);height:2px}
 
 /* Вірші */
-figure{margin:72px 0}
-.verse{font-size:clamp(38px,10.2vw,84px);line-height:.95;text-wrap:pretty}
-figcaption{margin-top:16px;color:var(--soft)}
+figure{margin-top:80px}
+.verse{font-size:min(5.9vw,32px);line-height:1.32;letter-spacing:-.035em;text-wrap:pretty;max-width:25em}
+figcaption{margin-top:14px;color:var(--soft)}
 
-/* Учасники */
-h2{font-size:clamp(58px,15.5vw,104px);line-height:.86}
-.people-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px;margin-bottom:16px}
-.sort{display:flex;gap:22px}
-.sort button{min-height:44px;color:var(--soft)}
-.sort button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
-.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--soft);margin-bottom:8px}
-.key span{display:flex;align-items:center;gap:7px}
-.key i{width:11px;height:11px;border-radius:2px;background:var(--unit)}
-.key .k-off{background:var(--line)}
-.key .k-pause{height:2px;border-radius:0;background:var(--line)}
-.axis{position:sticky;top:0;z-index:2;background:var(--page);padding-bottom:6px}
-.axis .months{color:var(--soft)}
-.row{display:grid;grid-template-columns:1fr auto auto;gap:7px 14px;width:100%;padding:11px 0 14px;align-items:baseline}
-.row:active{opacity:.6}
-.row .n{font-size:18px}
-.row .c{color:var(--soft);font-size:15px}
-.row .p{min-width:3.4ch;text-align:right}
-.strip{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:12px;align-items:center}
-.strip i{height:12px;margin:0 1px;border-radius:2px;background:var(--line)}
-.strip .y{background:var(--unit)}
-.strip .z{height:2px;border-radius:0}
-.row.is-me .n,.row.is-me .p{color:var(--me);font-weight:600}
-.row.is-me .y{background:var(--me)}
-
-footer{padding:22px 0 30px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
-footer a{color:var(--ink);text-underline-offset:5px;text-decoration-thickness:1px;display:inline-block;padding:10px 0}
-
-/* Шторки */
-dialog{--bg:var(--page);--unit-d:var(--unit);--on-d:var(--page);color:var(--ink);background:var(--bg);border:0;width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;padding:0 18px calc(26px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}
-dialog.is-self{--bg:#2A41C8;--ink:#F6F1E9;--soft:#C3CCFA;--line:#5367DB;--unit-d:#F6F1E9;--on-d:#2A41C8}
-dialog::backdrop{background:rgba(29,7,13,.7)}
-dialog[open]{animation:rise .36s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{transform:translateY(60px);opacity:0}}
-.d-head{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:30px 0 8px}
-.d-head::before{content:'';position:absolute;top:10px;left:50%;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:var(--soft);opacity:.6}
-.d-head .text-btn{color:var(--soft)}
-.person-name{font-size:clamp(58px,17vw,92px);line-height:.86}
-.score{font-size:30px;line-height:1}
-.facts{margin:22px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.facts dt{font-size:15px;line-height:1.3;color:var(--soft)}
-.facts dd{font-size:20px;line-height:1.3}
-.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 14px}
+/* Особисте */
+.person{display:grid;gap:26px}
+.score{display:flex;align-items:center;gap:20px}
+.ring{position:relative;flex:none;width:128px;height:128px;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke:var(--off)}
+.ring .v{stroke:var(--c,var(--on));stroke-linecap:round;stroke-dasharray:var(--p) 1;animation:ring 1.1s var(--ease) backwards}
+.is-self .ring{--c:var(--me)}
+@keyframes ring{from{stroke-dasharray:0 1}}
+.ring b{font-size:27px}
+.score p{line-height:1.35}
+.score strong{font-weight:600;font-size:21px;display:block}
+.score span{color:var(--soft)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.facts dt{font-size:15px;color:var(--soft)}
+.facts dd{font-size:19px;font-weight:600;line-height:1.3}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px 12px}
 .cal h3{font-size:15px;font-weight:400;color:var(--soft);margin-bottom:6px}
 .cal ul{display:flex;gap:4px;list-style:none}
-.cal li{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;font-size:14px;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.cal .y{background:var(--unit-d);color:var(--on-d);box-shadow:none;font-weight:600}
-.cal .z{box-shadow:inset 0 -1px 0 var(--line);border-radius:0}
-.word{margin-top:30px;font-size:18px;line-height:1.45}
+.cal li{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:14px;color:var(--soft);background:var(--off)}
+.cal .y{background:var(--on);color:#0A1733;font-weight:600}
+.is-self .cal .y{background:var(--me)}
+.cal .z{background:none}
+.word{line-height:1.45}
 .word cite{display:block;font-style:normal;font-size:15px;color:var(--soft);margin-top:6px}
-.d-foot{margin-top:26px}
-.d-foot button{width:100%;min-height:56px;border-radius:28px;background:#2A41C8;color:#F6F1E9;font-weight:600;text-align:center}
-.search{width:100%;min-height:54px;padding:0 20px;font-size:17px;background:none;border:1.5px solid var(--soft);border-radius:27px;margin:8px 0 8px}
-.search:focus{border-color:var(--ink)}
+.acts{display:flex;gap:24px}
+
+/* Люди */
+.tools{display:grid;gap:12px;margin:20px 0 14px}
+.search{width:100%;min-height:52px;padding:0 18px;font-size:17px;background:var(--surface);border:1.5px solid transparent;border-radius:14px}
+.search:focus{outline:0;border-color:var(--me)}
 .search::placeholder{color:var(--soft);opacity:1}
-.names button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;font-size:18px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:8px 14px;width:100%;padding:13px 0 15px;align-items:baseline;border-bottom:1px solid var(--line);transition:opacity .15s}
+.row:active{opacity:.6}
+.row .n{font-size:18px;font-weight:600}
+.row .c{color:var(--soft);font-size:15px}
+.row .p{font-weight:600;min-width:3.3ch;text-align:right}
+.strip{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:12px;align-items:center}
+.strip i{height:12px;margin:0 1px;border-radius:3px;background:var(--off)}
+.strip .y{background:var(--on)}
+.strip .z{height:3px;border-radius:2px}
+.is-me .n,.is-me .p{color:var(--me-text)}
+.is-me .y{background:var(--me)}
+.empty{padding:22px 0;color:var(--soft)}
+footer{margin-top:72px;padding:20px 0;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+footer a{color:var(--ink);text-underline-offset:5px;display:inline-block;padding:11px 0}
+
+/* Навігація внизу */
+.tabs{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:min(calc(100% - 36px),420px);transform:translateX(-50%);background:var(--raised);box-shadow:0 14px 34px -8px rgba(3,9,26,.75);border-radius:20px;padding:6px}
+[data-theme="light"] .tabs{background:#0F2458;--soft:#B9C6E8;box-shadow:0 14px 34px -12px rgba(10,23,51,.55)}
+.tabs::before{inset:6px auto 6px 6px;width:calc((100% - 12px)/3);border-radius:15px;background:var(--ink)}
+[data-theme="light"] .tabs::before{background:#fff}
+.tabs button{min-height:50px}
+.tabs button[aria-current="true"]{color:var(--bg);font-weight:600}
+[data-theme="light"] .tabs button[aria-current="true"]{color:#0F2458}
+
+/* Шторки */
+dialog{color:var(--ink);background:var(--surface);border:0;width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;padding:0 18px calc(26px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(4,10,26,.72)}
+dialog[open]{animation:rise .36s var(--ease)}
+@keyframes rise{from{transform:translateY(80px);opacity:0}}
+.d-head{position:sticky;top:0;z-index:1;background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:30px 0 14px}
+.d-head::before{content:'';position:absolute;top:10px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+dialog .search{background:var(--bg);margin-bottom:6px}
+dialog .btn{margin-top:0}
+.names button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;font-size:18px;border-bottom:1px solid var(--line)}
 .names .p{color:var(--soft);font-size:16px}
-.names p{padding:18px 0;color:var(--soft)}
 #find{height:92dvh}
 
 @media(min-width:760px){
   .wrap{padding:0 32px}
-  body{padding-bottom:0}
-  .stage{padding-bottom:44px;border-radius:0 0 44px 44px}
-  .top{padding-top:14px}
-  h1{font-size:min(16vw,196px);line-height:.8;margin:24px 0 28px -.02em}
-  .years{top:0}
-  .year{font-size:36px}
-  .summary{font-size:19px}
-  .bar{position:static;padding:0;margin-bottom:36px}
-  .primary{width:auto;padding:0 30px;box-shadow:none}
-  .primary:hover{background:#3A53E0}
-  .readout{justify-content:flex-start;gap:20px}
-  .scroller{margin:0 -32px}
-  .track{padding:0 32px}
-  .cols{height:400px}
-  .many .m-tight{visibility:visible}
-  figure{margin:120px 0}
-  .verse{max-width:17em}
-  .row,.axis{display:grid;grid-template-columns:180px 1fr 72px 56px;gap:20px;align-items:center}
-  .axis .months{grid-column:2}
-  .row{padding:8px 0}
+  .top{padding-top:18px}
+  h1{margin:34px 0 30px}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:32px}
+  .head .seg{width:220px;margin-bottom:36px}
+  .scroller{margin:0 -4px}.track{padding:0;grid-auto-columns:minmax(36px,1fr)}.col{padding:0 3px}
+  .card{padding:28px 30px}
+  .block{margin-top:110px}
+  figure{margin-top:120px}
+  .tools{grid-template-columns:1fr 340px}
+  .row{grid-template-columns:180px 1fr 72px 56px;gap:20px;align-items:center;padding:11px 0}
   .strip{grid-column:2;grid-row:1;height:20px}
-  .strip i{height:20px}
-  .strip .z{height:2px}
+  .strip i{height:20px}.strip .z{height:3px}
   .row .c{text-align:right}
-  dialog{margin:auto;max-width:580px;border-radius:32px;padding:0 34px 34px}
-  .d-head{padding:30px 0 8px}
+  .person.wide{grid-template-columns:1fr 1fr;gap:34px 56px}
+  .btn.fit{width:auto;display:inline-block}
+  dialog{margin:auto;max-width:560px;border-radius:28px;padding:0 32px 32px}
   .d-head::before{display:none}
   #find{height:min(680px,90dvh)}
 }
-@media(max-width:350px){.months{font-size:10.5px;letter-spacing:-.03em}.year{font-size:25px}.years{gap:12px}}
-@media(max-height:480px) and (max-width:1000px){.cols{height:190px}h1{font-size:64px;margin:4px 0 10px}.summary{margin-bottom:14px}.primary{width:auto;height:46px;padding:0 26px;margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<main>
-<div class="stage">
-<header class="wrap top">
-  <span>Молодь церкви Світло Євангелії</span>
-  <button class="text-btn" id="theme"></button>
-</header>
+<header class="wrap top"><span>Молодь церкви Світло Євангелії</span><button class="link" id="theme"></button></header>
 
-<div class="wrap">
-  <div class="hero">
-  <h1>Графік відвідування</h1>
-  <div class="years" id="years" role="group" aria-label="Рік"></div>
-  <p class="summary" id="summary"></p>
-  </div>
-  <div class="bar" id="bar"></div>
-
-  <section class="chart" id="chart" aria-label="Скільки людей було на кожній зустрічі">
-    <p class="readout" id="readout" aria-live="polite"></p>
-    <div class="scroller" id="scroller" tabindex="-1"><div class="track">
-      <div class="cols" id="cols"></div>
-      <div class="days" id="days" aria-hidden="true"></div>
-    </div></div>
+<main class="wrap">
+  <section id="grafik" aria-labelledby="h-g">
+    <div class="head">
+      <h1 id="h-g">Графік відвідування</h1>
+      <div class="seg" id="years" role="group" aria-label="Рік"></div>
+    </div>
+    <div class="readout" aria-live="polite"><div class="big" id="big"></div><div id="read"></div></div>
+    <div class="scroller" id="scroller"><div class="track" id="cols"></div></div>
+    <div class="key" id="key"></div>
     <p class="hint" id="hint"></p>
   </section>
-  <div class="me" id="me"></div>
 
-</div>
-</div>
+  <section class="block" aria-labelledby="h-m">
+    <h2 id="h-m">По місяцях</h2>
+    <p class="lead" id="month-lead"></p>
+    <div class="card">
+      <div class="mread" id="mread" aria-live="polite"></div>
+      <div class="plot" id="plot"></div>
+    </div>
+  </section>
 
-<div class="wrap">
   <figure>
     <blockquote class="verse">«Не дамо припинитися нашим зустрічам, як то дехто намагається. Навпаки, підтримуймо одне одного дедалі дужче. Адже ми бачимо, як наближається День.»</blockquote>
     <figcaption>До Євреїв 10:25</figcaption>
   </figure>
 
-  <section>
-    <div class="people-head">
-      <h2>Учасники</h2>
-      <div class="sort" id="sort" role="group" aria-label="Сортування">
-        <button data-s="rate">За відвідуваністю</button>
-        <button data-s="name">За іменем</button>
+  <section class="block" id="ya" aria-labelledby="h-y">
+    <h2 id="h-y"></h2>
+    <div id="mine"></div>
+  </section>
+
+  <section class="block" id="liudy" aria-labelledby="h-l">
+    <h2 id="h-l">Люди</h2>
+    <p class="lead">Натисни на ім'я, щоб побачити статистику людини.</p>
+    <div class="tools">
+      <input class="search" id="filter" type="search" placeholder="Знайти за іменем" aria-label="Знайти людину за іменем" autocomplete="off">
+      <div class="seg" id="sort" role="group" aria-label="Порядок у списку">
+        <button data-s="rate">Хто частіше</button><button data-s="name">За абеткою</button>
       </div>
     </div>
     <div class="key">
-      <span><i></i>Присутній</span>
-      <span><i class="k-off"></i>Відсутній</span>
-      <span><i class="k-pause"></i>Тимчасова пауза</span>
+      <span><i></i>Присутній</span><span><i class="k0"></i>Відсутній</span><span><i class="k-"></i>Тимчасова пауза</span>
     </div>
-    <div class="axis"><div class="months" id="axis-months"></div></div>
     <div id="people"></div>
   </section>
 
@@ -276,16 +292,18 @@ dialog[open]{animation:rise .36s cubic-bezier(.2,.8,.2,1)}
     <p id="source"></p>
     <a href="https://docs.google.com/spreadsheets/d/1lCetN_Jy2eOkXbccyPW6TfTGtmdbD2ac1ekHo9KfPGQ/edit" target="_blank" rel="noopener">Відкрити таблицю Google Sheets</a>
   </footer>
-</div>
 </main>
 
-<dialog id="person" aria-labelledby="p-name">
-  <div class="d-head"><h2 class="person-name" id="p-name" tabindex="-1" autofocus></h2><button class="text-btn" data-close>Закрити</button></div>
-  <div id="p-body"></div>
-</dialog>
+<nav class="seg tabs" id="tabs" aria-label="Розділи сторінки" style="--n:3;--k:0">
+  <button data-go="grafik">Графік</button><button data-go="ya">Я</button><button data-go="liudy">Люди</button>
+</nav>
 
+<dialog id="person" aria-labelledby="p-name">
+  <div class="d-head"><h2 id="p-name" tabindex="-1" autofocus></h2><button class="link" data-close>Закрити</button></div>
+  <div class="person" id="p-body"></div>
+</dialog>
 <dialog id="find" aria-labelledby="f-title">
-  <div class="d-head"><h2 class="person-name" id="f-title" tabindex="-1" autofocus>Хто ти?</h2><button class="text-btn" data-close>Закрити</button></div>
+  <div class="d-head"><h2 id="f-title" tabindex="-1" autofocus>Хто ти?</h2><button class="link" data-close>Закрити</button></div>
   <input class="search" id="search" type="search" placeholder="Введи своє ім'я" aria-label="Пошук за іменем" autocomplete="off">
   <div class="names" id="names"></div>
 </dialog>
@@ -353,13 +371,16 @@ async function loadSheets(){
   }catch(e){ console.info('Показано збережені дані:',e.message); }
 }
 
+
 // ── Стан ──
 const store={
   get(k){try{return localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
 };
-let year=Object.keys(DATA).sort().pop(), sortBy='rate', picked=null, live=false;
+let year=Object.keys(DATA).sort().pop(), sortBy='rate', picked=null, month=null, live=false;
 let me=store.get('attendance_myname');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const smooth=()=>calm.matches?'auto':'smooth';
 
 // ── Дрібні помічники ──
 const $=id=>document.getElementById(id);
@@ -393,82 +414,7 @@ function compute(){
   return {dates,stats,meets,active,avg:active.reduce((s,p)=>s+p.rate,0)/(active.length||1)};
 }
 
-// Місяці над стовпчиками; підпис ховається, якщо попередній надто близько
-function months(el,dates){
-  el.style.gridTemplateColumns=`repeat(${dates.length},minmax(0,1fr))`;
-  let last=-9;
-  el.innerHTML=dates.map((d,i)=>{
-    if(i&&mi(d)===mi(dates[i-1])) return '';
-    const tight=i-last<2; if(!tight) last=i;
-    return `<span class="${tight?'m-tight':''}${i===dates.length-1?' m-last':''}" style="grid-column:${i+1}">${MON_S[mi(d)]}</span>`;
-  }).join('');
-}
 
-// ── Малювання ──
-function render(){
-  const s=compute(), n=s.dates.length, my=s.stats.find(p=>same(p.name,me));
-  const fresh=picked===null;
-  if(picked===null||picked>=n) picked=n-1;
-
-  $('years').innerHTML=Object.keys(DATA).sort().map(y=>`<button class="year" data-y="${y}" aria-pressed="${y===year}">${y}</button>`).join('');
-  $('summary').innerHTML=`<b>${n}</b> ${plural(n,'зустріч','зустрічі','зустрічей')} у ${year} році, <b>${s.active.length}</b> ${plural(s.active.length,'учасник','учасники','учасників')}, середня присутність <b>${pct(s.avg)}</b>.`;
-
-  $('me').innerHTML=my
-    ?`<p class="me-line"><b>${esc(my.name)}</b>, ось ти на графіку${my.total?`: ${my.was}&nbsp;з&nbsp;${my.total} ${plural(my.total,'зустрічі','зустрічей','зустрічей')}`:''}.</p>
-      <button class="text-btn" id="clear">Скинути вибір</button>`:'';
-  $('bar').innerHTML=my
-    ?`<button class="primary" data-open="${esc(my.name)}">Моя статистика</button>`
-    :`<button class="primary" id="open-find">Знайди себе</button>`;
-
-  document.body.classList.toggle('many',n>14);
-  document.body.classList.toggle('few',n<=14);
-  document.body.classList.toggle('has-me',!!my);
-  // Знизу ти, далі ті, хто буває найчастіше
-  const crowd=[...s.stats].sort((a,b)=>(b===my)-(a===my)||(b.rate??-1)-(a.rate??-1));
-  $('cols').innerHTML=s.meets.map((m,i)=>{
-    let y=0;
-    const units=crowd.map(p=>{
-      const v=p.vals[i], mine=p===my;
-      if(v!==1&&!(mine&&v===0)) return '';
-      return `<i class="${mine?(v?'mine':'missed'):''}" style="--y:${y++}"></i>`;
-    }).join('');
-    return `<button class="col" data-i="${i}" style="--x:${i}" aria-pressed="${i===picked}" aria-label="${long(m.date)}: ${m.was} з ${m.total}">${units}<span>${m.was}</span></button>`;
-  }).join('');
-  sizeUnits(s);
-  $('days').innerHTML=s.dates.map((d,i)=>`<span>${day(d)}${i&&mi(d)===mi(s.dates[i-1])?'':`<b>${MON_S[mi(d)]}</b>`}</span>`).join('');
-  const sc=$('scroller');
-  $('hint').textContent='Один прямокутник – одна людина. '+(sc.scrollWidth>sc.clientWidth+2?'Гортай графік убік, торкнися стовпчика, щоб побачити деталі.':'Торкнися стовпчика, щоб побачити деталі.');
-  if(fresh) sc.scrollLeft=sc.scrollWidth;
-  readout(s);
-
-  const list=[...s.stats].sort((a,b)=>sortBy==='name'
-    ?a.name.localeCompare(b.name,'uk')
-    :(b.rate??-1)-(a.rate??-1)||a.name.localeCompare(b.name,'uk'));
-  document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sortBy));
-  months($('axis-months'),s.dates);
-  $('people').innerHTML=list.map(p=>`<button class="row${same(p.name,me)?' is-me':''}" data-open="${esc(p.name)}">
-    <span class="n">${esc(p.name)}</span>
-    <span class="c">${p.total?`${p.was} з ${p.total}`:'пауза'}</span>
-    <span class="p">${p.total?pct(p.rate):'–'}</span>
-    <span class="strip" aria-hidden="true">${p.vals.map((v,i)=>`<i class="${v===1?'y':v===0?'':'z'}" title="${long(s.dates[i])}: ${v===1?'присутній':v===0?'відсутній':'тимчасова пауза'}"></i>`).join('')}</span>
-  </button>`).join('');
-
-  const last=s.dates[n-1];
-  $('source').textContent=live
-    ?`Дані з таблиці. Остання зустріч у ній: ${long(last)} ${year}.`
-    :`Показано збережену копію таблиці. Остання зустріч у ній: ${long(last)} ${year}.`;
-}
-
-function sizeUnits(s){
-  const c=$('cols'), max=Math.max(...s.meets.map(m=>m.was))+1;
-  c.style.setProperty('--u',((c.clientHeight-28)/(max+(me?1.4:0))-2).toFixed(2)+'px');
-}
-function readout(s){
-  const m=s.meets[picked];
-  $('readout').innerHTML=m?`<b>${long(m.date)}</b><span>${m.was} з ${m.total}, ${pct(m.was/m.total)}</span>`:'';
-}
-
-// ── Особиста статистика ──
 const QUOTES=[
   {text:'Христос не врятував тебе тому, що ти хороший — Він просить тебе бути хорошим, бо Він спас тебе.'},
   {text:'Не суди іншого за те, що він грішить не так, як ти.'},
@@ -490,65 +436,164 @@ const QUOTES=[
   {text:'«Як чудово і приємно, коли брати живуть у злагоді і мирі!»', ref:'Пс. 133:1'},
   {text:'«Господніх заповітів хто додержує — благий, до Господа всім серцем прагне — той щасливий»', ref:'Пс. 119:2'},
 ];
-const clicks={};
+const quote=name=>QUOTES[([...name].reduce((a,c)=>a+c.charCodeAt(0),0)+new Date().getDate())%QUOTES.length];
 
-function openPerson(name){
-  const s=compute(), p=s.stats.find(x=>x.name===name);
-  if(!p) return;
-  const self=same(name,me);
-  const rank=p.total?1+s.active.filter(x=>x.rate>p.rate).length:0;
+// ── Уся сторінка ──
+function render(){
+  const s=compute(), n=s.dates.length, my=s.stats.find(p=>same(p.name,me)), fresh=picked===null;
+  if(fresh||picked>=n) picked=n-1;
 
-  const by={};
+  const ys=Object.keys(DATA).sort();
+  if($('years').children.length!==ys.length) $('years').innerHTML=ys.map(y=>`<button data-y="${y}">${y}</button>`).join('');
+  seg('years',ys.indexOf(year),ys.length);
+  seg('sort',sortBy==='rate'?0:1,2);
+
+  $('cols').innerHTML=s.meets.map((m,i)=>{
+    const v=my?my.vals[i]:null, own=v===1?'<i class="mine"></i>':v===0?'<i class="missed"></i>':'';
+    const lit=m.was-(v===1?1:0), dark=m.total-m.was-(v===0?1:0);
+    let y=0; const cells=Array.from({length:lit},()=>`<i class="y" style="--y:${y++}"></i>`).join('')+'<i></i>'.repeat(dark);
+    const first=!i||mi(m.date)!==mi(s.dates[i-1]);
+    return `<button class="col" data-i="${i}" style="--x:${n-1-i}" aria-pressed="${i===picked}" aria-label="${long(m.date)}: було ${m.was} з ${m.total}${v===1?', ти був серед них':v===0?', тебе не було':''}"><span class="house">${own}${cells}</span><span class="lab">${day(m.date)}<b>${first?MON_S[mi(m.date)]:'&nbsp;'}</b></span></button>`;
+  }).join('');
+  size(s);
+  $('key').innerHTML=`<span><i></i>Прийшли</span><span><i class="k0"></i>Не було</span>${my?'<span><i class="km"></i>Ти</span>':''}`;
+  const sc=$('scroller');
+  $('hint').textContent=(sc.scrollWidth>sc.clientWidth+2?'Гортай убік, щоб побачити попередні зустрічі. ':'')+'Торкнися зустрічі, щоб дізнатися більше.';
+  if(fresh) sc.scrollLeft=sc.scrollWidth;
+  readout(s); plot(); mine(s,my); people(s);
+
+  $('source').textContent=(live?'Дані з таблиці.':'Показано збережену копію таблиці.')+` Остання зустріч: ${long(s.dates[n-1])} ${year}.`;
+}
+function seg(id,k,n){
+  const e=$(id); e.style.setProperty('--k',k); e.style.setProperty('--n',n);
+  [...e.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+}
+function size(s){
+  const rows=Math.ceil(Math.max(...s.meets.map(m=>m.total))/3)+(me?1:0);
+  const h=Math.max(190,Math.min(innerHeight*.34,innerWidth<760?300:380));
+  $('cols').style.setProperty('--w',(h/rows-3).toFixed(1)+'px');
+}
+
+let shown=0, raf=0;
+function count(to){
+  cancelAnimationFrame(raf);
+  if(calm.matches){shown=to;$('big').textContent=to;return;}
+  const from=shown,t0=performance.now();
+  (function step(t){
+    const k=Math.min(1,Math.max(0,(t-t0)/420)), e=1-(1-k)**3;
+    shown=Math.round(from+(to-from)*e); $('big').textContent=shown;
+    if(k<1) raf=requestAnimationFrame(step);
+  })(t0);
+}
+function readout(s){
+  const m=s.meets[picked], b=s.meets[picked-1]; if(!m) return;
+  count(m.was);
+  $('read').innerHTML=`<p class="d">${long(m.date)}</p><p class="s">${plural(m.was,'людина','людини','людей')} з ${m.total}, це ${pct(m.was/m.total)}</p>${b?`<p class="s">попереднього разу було ${b.was}</p>`:''}`;
+}
+function pick(i){
+  picked=i;
+  const c=[...$('cols').children]; c.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
+  const sc=$('scroller'), x=c[i];
+  sc.scrollTo({left:x.offsetLeft-(sc.clientWidth-x.offsetWidth)/2,behavior:smooth()});
+  readout(compute());
+}
+
+// ── По місяцях: цей рік і сусідній ──
+function byMonth(y){
+  const r=Array(12).fill(null).map(()=>[0,0]), {dates,people}=DATA[y];
+  dates.forEach((d,i)=>people.forEach(p=>{const v=p.vals[i];if(v!==null){r[mi(d)][0]+=v;r[mi(d)][1]++;}}));
+  return r.map(x=>x[1]?x[0]/x[1]:null);
+}
+function plot(){
+  const other=Object.keys(DATA).sort().reverse().find(y=>y!==year);
+  const cur=byMonth(year), prev=other?byMonth(other):null;
+  const all=[...cur,...(prev||[])].filter(v=>v!==null);
+  const lo=Math.max(0,Math.floor(Math.min(...all)*10-.2)/10), hi=Math.min(1,Math.ceil(Math.max(...all)*10+.2)/10);
+  const W=$('plot').clientWidth, H=230, T=14, B=34, step=W/12;
+  const X=i=>step*(i+.5), Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const pts=a=>a.map((v,i)=>v===null?null:[X(i),Y(v)]).filter(Boolean);
+  const path=a=>pts(a).map((p,i,q)=>{
+    if(!i) return `M${p}`;
+    const o=q[i-1], c=(p[0]-o[0])*.42;
+    return `C${o[0]+c},${o[1]} ${p[0]-c},${p[1]} ${p}`;
+  }).join('');
+  if(month===null||cur[month]===null) month=cur.reduce((a,v,i)=>v!==null?i:a,0);
+  const ticks=[lo,hi];
+  $('plot').innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">
+    ${ticks.map(v=>`<line class="grid" x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text x="0" y="${Y(v)-5}">${pct(v)}</text>`).join('')}
+    <line class="rule" id="rule" x1="0" x2="0" y1="${T}" y2="${H-B}" style="transform:translateX(${X(month)}px)"/>
+    ${prev?`<path class="prev" pathLength="1" d="${path(prev)}"/>`:''}<path class="cur" pathLength="1" d="${path(cur)}"/>
+    ${pts(cur).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--bright)"/>`).join('')}
+    ${MON_S.map((m,i)=>`<text data-m="${i}" x="${X(i)}" y="${H-8}" text-anchor="middle">${m}</text>`).join('')}
+  </svg><div class="hits">${MON.map((m,i)=>`<button data-mon="${i}" aria-label="${m}: ${[[year,cur],[other,prev]].filter(a=>a[1]).map(([y,a])=>`${y} – ${a[i]===null?'зустрічей не було':pct(a[i])}`).join(', ')}"></button>`).join('')}</div>`;
+  const read=()=>{
+    $('rule').style.transform=`translateX(${X(month)}px)`;
+    $('plot').querySelectorAll('[data-m]').forEach(t=>t.classList.toggle('sel',+t.dataset.m===month));
+    const f=v=>v===null?'не було зустрічей':pct(v);
+    $('mread').innerHTML=`<b>${MON[month]}</b><span><i></i>${year}: ${f(cur[month])}</span>${prev?`<span class="p"><i></i>${other}: ${f(prev[month])}</span>`:''}`;
+  };
+  plot.read=read; read();
+  const best=cur.reduce((a,v,i)=>v!==null&&(a<0||v>cur[a])?i:a,-1);
+  $('month-lead').innerHTML=`Яка частина молоді приходить. Найлюднішим у ${year} році був <b>${MON[best]}</b>: ${pct(cur[best])}. Торкнися місяця, щоб порівняти роки.`;
+}
+
+// ── Статистика людини ──
+function personHTML(s,p){
+  const rank=p.total?1+s.active.filter(x=>x.rate>p.rate).length:0, by={};
   s.dates.forEach((d,i)=>{(by[mi(d)]??=[]).push({d,v:p.vals[i]})});
   let best=null,bestR=0;
-  for(const m in by){
-    const a=by[m].filter(x=>x.v!==null), r=a.filter(x=>x.v).length/a.length;
-    if(a.length>=2&&r>bestR){bestR=r;best=m;}
-  }
-  const facts=p.total?[
-    ['Відвідуваність',pct(p.rate)],
-    ['Місце в групі',`${rank} з ${s.active.length}`],
-    ['Найдовша серія',p.best?`${p.best} ${plural(p.best,'зустріч','зустрічі','зустрічей')}`:'–'],
-    ['Зараз',p.miss?`${p.miss} ${plural(p.miss,'пропуск','пропуски','пропусків')}`:'без пропусків'],
-    ['Кращий місяць',best===null?'–':MON[best]]
-  ]:[];
-
-  clicks[name]=(clicks[name]||0)+1;
-  const q=QUOTES[([...name].reduce((a,c)=>a+c.charCodeAt(0),0)+clicks[name])%QUOTES.length];
-
-  $('p-name').textContent=p.name;
-  $('person').classList.toggle('is-self',self);
-  $('p-body').innerHTML=`
-    <p class="score">${p.total?`${p.was} з ${p.total} ${plural(p.total,'зустрічі','зустрічей','зустрічей')}`:'Тимчасова пауза'}</p>
-    <dl class="facts">${facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
+  for(const m in by){const a=by[m].filter(x=>x.v!==null),r=a.filter(x=>x.v).length/a.length;if(a.length>=2&&r>bestR){bestR=r;best=m;}}
+  const q=quote(p.name);
+  if(!p.total) return `<p class="lead">У ${year} році тимчасова пауза.</p><p class="word">Чекаємо тебе на наступній зустрічі.</p>`;
+  return `<div>
+    <div class="score"><div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="58"/><circle class="v" cx="64" cy="64" r="58" pathLength="1" style="--p:${p.rate}"/></svg><b>${pct(p.rate)}</b></div>
+    <p><strong>${p.was} з ${p.total} ${plural(p.total,'зустрічі','зустрічей','зустрічей')}</strong><span>у ${year} році</span></p></div></div>
+    <dl class="facts">${[
+      ['Місце в групі',`${rank} з ${s.active.length}`],
+      ['Зараз',p.miss?`${p.miss} ${plural(p.miss,'пропуск','пропуски','пропусків')}`:'без пропусків'],
+      ['Найдовша серія',p.best?`${p.best} ${plural(p.best,'зустріч','зустрічі','зустрічей')}`:'–'],
+      ['Кращий місяць',best===null?'–':MON[best]]
+    ].map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
     <div class="cal">${Object.keys(by).map(m=>`<div><h3>${MON[m]}</h3><ul>${by[m].map(x=>`<li class="${x.v===1?'y':x.v===0?'':'z'}" aria-label="${long(x.d)}: ${x.v===1?'присутній':x.v===0?'відсутній':'пауза'}">${day(x.d)}</li>`).join('')}</ul></div>`).join('')}</div>
-    <p class="word">${p.miss>=3?'Чекаємо тебе на наступній зустрічі. ':''}${q.text}${q.ref?`<cite>${q.ref}</cite>`:''}</p>
-    ${self?'':`<p class="d-foot"><button data-self="${esc(p.name)}">Це я, показати мене на графіку</button></p>`}`;
+    <p class="word">${p.miss>=3?'Чекаємо тебе на наступній зустрічі. ':''}${q.text}${q.ref?`<cite>${q.ref}</cite>`:''}</p>`;
+}
+function mine(s,my){
+  $('h-y').textContent=my?my.name.trim():'Твій рік';
+  $('mine').innerHTML=my
+    ?`<div class="card"><div class="person wide is-self">${personHTML(s,my)}</div></div><div class="acts"><button class="link" data-find>Обрати інше ім'я</button><button class="link" id="clear">Прибрати мене</button></div>`
+    :`<p class="lead">Обери своє ім'я. Тут з'явиться твоя статистика, а на графіку засвітяться твої вікна.</p><p style="margin-top:20px"><button class="btn fit" data-find>${me?`Обрати ім'я зі списку ${year} року`:"Обрати своє ім'я"}</button></p>`;
+}
+function openPerson(name){
+  const s=compute(), p=s.stats.find(x=>x.name===name); if(!p) return;
+  const self=same(name,me);
+  $('p-name').textContent=p.name.trim();
+  $('p-body').className='person'+(self?' is-self':'');
+  $('p-body').innerHTML=personHTML(s,p)+(self?'':`<button class="btn" data-self="${esc(p.name)}">Це я</button>`);
   show('person');
 }
 
-function setMe(name){me=name;store.set('attendance_myname',name);render();}
+// ── Люди ──
+function people(s){
+  const q=$('filter').value.trim().toLowerCase();
+  const list=s.stats.filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>sortBy==='name'
+    ?a.name.localeCompare(b.name,'uk'):(b.rate??-1)-(a.rate??-1)||a.name.localeCompare(b.name,'uk'));
+  $('people').innerHTML=list.map(p=>`<button class="row${same(p.name,me)?' is-me':''}" data-open="${esc(p.name)}">
+    <span class="n">${esc(p.name.trim())}</span><span class="c">${p.total?`${p.was} з ${p.total}`:'пауза'}</span><span class="p">${p.total?pct(p.rate):'–'}</span>
+    <span class="strip" aria-hidden="true">${p.vals.map(v=>`<i class="${v===1?'y':v===0?'':'z'}"></i>`).join('')}</span></button>`).join('')
+    ||'<p class="empty">Такого імені немає у списку. Спробуй написати його інакше.</p>';
+}
+function names(q=''){
+  const list=compute().stats.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name,'uk'));
+  $('names').innerHTML=list.map(p=>`<button data-self="${esc(p.name)}"><span>${esc(p.name.trim())}</span><span class="p">${p.total?pct(p.rate):'–'}</span></button>`).join('')
+    ||'<p class="empty">Такого імені немає у списку. Спробуй написати його інакше.</p>';
+}
+
+// ── Вікна поверх сторінки ──
 function show(id){const d=$(id);if(!d.open){d.showModal();try{history.pushState({sheet:id},'')}catch(e){}}d.scrollTop=0;document.body.classList.add('locked');}
 document.querySelectorAll('dialog').forEach(d=>{
   d.addEventListener('close',()=>{document.body.classList.remove('locked');try{if(history.state?.sheet)history.back()}catch(e){}});
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close();});
 });
-
-function names(q=''){
-  const list=compute().stats.filter(p=>p.name.toLowerCase().includes(q.trim().toLowerCase()))
-    .sort((a,b)=>a.name.localeCompare(b.name,'uk'));
-  $('names').innerHTML=list.length
-    ?list.map(p=>`<button data-self="${esc(p.name)}"><span>${esc(p.name)}</span><span class="p">${p.total?pct(p.rate):'–'}</span></button>`).join('')
-    :'<p>Такого імені немає у списку. Спробуй написати його інакше.</p>';
-}
-
-// ── Вибір стовпчика ──
-function pick(i){
-  if(i===picked) return;
-  picked=i;
-  [...$('cols').children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));
-  readout(compute());
-}
 // ── Шторка: потягнути вниз, щоб закрити ──
 document.querySelectorAll('dialog').forEach(d=>{
   let y0=null,dy=0;
@@ -574,35 +619,60 @@ function play(cls){
   clearTimeout(play.t); play.t=setTimeout(()=>c.classList.remove(cls),1800);
 }
 
+
+// ── Перехід до розділу й позначка, де ти зараз ──
+let going=0;
+function go(id){
+  tab(id); going=Date.now()+(calm.matches?0:900);
+  id==='grafik'?scrollTo({top:0,behavior:smooth()}):$(id).scrollIntoView({behavior:smooth(),block:'start'});
+}
+const TABS=['grafik','ya','liudy'];
+function tab(id){
+  $('tabs').style.setProperty('--k',TABS.indexOf(id));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));
+}
+function spy(){
+  if(Date.now()<going) return;
+  tab(TABS.filter(id=>$(id).getBoundingClientRect().top<innerHeight*.3).pop()||'grafik');
+}
+addEventListener('scroll',spy,{passive:true});
+addEventListener('scrollend',()=>{going=0;spy();});
+
+// ── Анімація: коли блок з'являється або щось обрано ──
+function play(el,cls,ms){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);clearTimeout(el['t'+cls]);el['t'+cls]=setTimeout(()=>el.classList.remove(cls),ms);}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play($('plot'),'draw',1500);o.disconnect();}},{threshold:.4}).observe($('plot'));
+
 // ── Події ──
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.y){year=b.dataset.y;picked=null;render();play('enter');document.querySelector(`[data-y="${year}"]`).focus({preventScroll:true});}
-  else if(b.dataset.s){sortBy=b.dataset.s;render();}
-  else if(b.dataset.i) pick(+b.dataset.i);
-  else if(b.dataset.self){
-    b.closest('dialog').close(); setMe(b.dataset.self); play('jump');
-    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  }
-  else if(b.dataset.open) openPerson(b.dataset.open);
-  else if(b.id==='open-find'){$('search').value='';names();show('find');}
-  else if(b.id==='clear') setMe(null);
+  const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(d.go) go(d.go);
+  else if(d.y){if(d.y!==year){year=d.y;picked=month=null;render();play($('cols'),'lit',2600);play($('plot'),'draw',1500);}}
+  else if(d.s){sortBy=d.s;seg('sort',d.s==='rate'?0:1,2);people(compute());}
+  else if(d.i) pick(+d.i);
+  else if(d.mon){month=+d.mon;plot.read();}
+  else if(d.self){b.closest('dialog').close();me=d.self;store.set('attendance_myname',me);render();go('ya');mineLater=true;}
+  else if(d.open) openPerson(d.open);
+  else if('find' in d){$('search').value='';names();show('find');}
+  else if(b.id==='clear'){me=null;store.set('attendance_myname',null);render();}
   else if(b.id==='theme'){
-    const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
-    document.documentElement.dataset.theme=t; store.set('attendance_theme',t); themeLabel();
+    const t=document.documentElement.dataset.theme==='light'?'dark':'light';
+    document.documentElement.dataset.theme=t;store.set('attendance_theme2',t);themeLabel();
   }
 });
+// Твої вікна засвічуються, коли повертаєшся до графіка
+let mineLater=false;
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&mineLater){mineLater=false;play($('cols'),'mine-in',2000);}},{threshold:.5}).observe($('scroller'));
 $('search').addEventListener('input',e=>names(e.target.value));
-addEventListener('resize',()=>sizeUnits(compute()));
+$('filter').addEventListener('input',()=>people(compute()));
+let lastW=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;size(compute());plot();}});
 function themeLabel(){
-  const dark=document.documentElement.dataset.theme==='dark';
-  $('theme').textContent=dark?'Світла тема':'Темна тема';
-  document.querySelector('meta[name="theme-color"]').content='#430D1C';
+  const light=document.documentElement.dataset.theme==='light';
+  $('theme').textContent=light?'Темна тема':'Світла тема';
+  document.querySelector('meta[name="theme-color"]').content=light?'#EDF1FA':'#0A1733';
 }
-
-themeLabel();
-render();
-play('enter');
+themeLabel(); render(); spy(); play($('cols'),'lit',2600);
+document.fonts?.ready.then(plot);
 loadSheets();
 </script>
 </body>
